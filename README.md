@@ -6,7 +6,7 @@
 
 我们是 **算法考古局 · AlgoDig**。每次从旧论文里挖出一个算法，找出它丢掉了什么，改一个地方，再请今天的对手来比一场。挖到宝就开源，挖到坑就标出来。
 
-[第一件工具](projects/fisher-words/) · [论文 PDF](digs/001-fisher/paper.pdf) · [看完整实验](digs/001-fisher/) · [下一铲挖什么](CONTRIBUTING.md) · [English](README.en.md)
+[第一件工具](projects/fisher-words/) · [论文 PDF](digs/001-fisher/paper.pdf) · [最新追踪 · 白噪声](sandbox/fsdd-noise/) · [下一铲挖什么](CONTRIBUTING.md) · [English](README.en.md)
 
 ## 001　Fisher Words ｜ 一个词，听三遍？
 
@@ -34,6 +34,20 @@
 
 </details>
 
+### 论文之后，Fisher 又挖出了什么？
+
+**训练时多听一份带白噪声的录音，分段 Fisher 在 15 dB 白噪声测试中，平均每 3,000 条少错约 249 条。** 对照组把原声原样复制一份，两组训练量相同。准确率从 78.67% 提高到 86.96%，相对少错 38.9%。同样加噪训练的双向 GRU 得到 86.97%。
+
+| 研究记录 | 想弄清什么 | 我们看到了什么 |
+| --- | --- | --- |
+| [原论文 · 三个时间窗](digs/001-fisher/) | 老算法记住开头、中间和结尾，识别会更准吗？ | 15 个任务中 Fisher 全部少错，11 个从落后变为领先常规 GRU 的三次均值。 |
+| [追踪 01 · 打乱顺序](sandbox/fsdd-shuffle/) | 维度相同，时间窗的位置有没有用？ | 连续分段优于逐条打乱，改变训练记录顺序后，平均差距从 1.23 变成 0.73 个百分点。 |
+| [追踪 02 · 白噪声训练](sandbox/fsdd-noise/) | 训练加噪能否帮模型听清嘈杂的录音？ | 三种模拟噪声下都少错。原声比等量对照低 0.23 个百分点，强白噪声下落后同样加噪训练的 GRU 3.66 个百分点。 |
+
+两次追踪都用了同一批 FSDD 英语数字录音，6 人轮流留出 1 人测试。原论文的 15 个任务单独统计。`fisher-words fit` 仍按原方法训练，加噪实验的代码与复现说明在[这里](sandbox/fsdd-noise/REPRODUCE.md)。
+
+**下一铲**　白噪声训练能帮模型听清真实咖啡馆里的新说话人吗？[接着做这组对照](CONTRIBUTING.md#接着做一次追踪)。
+
 ### 想用它？拿两个词试试
 
 从仓库根目录运行，推荐 Python 3.11。无需显卡或 PyTorch。
@@ -53,9 +67,11 @@ fisher-words demo
 
 ```bash
 python digs/001-fisher/replication/stats/check_scores.py
+python sandbox/fsdd-shuffle/summary.py
+python sandbox/fsdd-noise/summary.py
 ```
 
-这条命令仅用 Python 标准库，核对汇总统计。想从原始录音开始，请读[重跑指南](digs/001-fisher/replication/README.md)。下载仓库后也可以离线打开 [docs/index.html](docs/index.html)，切换对手，看看是哪几种语言改变了排名。
+三条命令仅用 Python 标准库，依次从归档数据核对论文、洗牌和加噪实验的统计。想从原始录音开始，请读[论文重跑指南](digs/001-fisher/replication/README.md)或各追踪记录中的复现说明。下载仓库后也可以离线打开 [docs/index.html](docs/index.html)，切换对手，看看是哪几种语言改变了排名。
 
 **学术基础**　nickfast2025，[Temporal Pooling for Fisher Vectors and Bidirectional GRUs in 15 Spoken-Word Tasks](digs/001-fisher/paper.pdf)。作者研究报告，尚未经过同行评审或独立复现。实验使用 [MLCommons MSWC](https://mlcommons.org/datasets/multilingual-spoken-words/) 构建的 15 个独立任务，各自训练，不能外推到连续听写或大模型。
 

@@ -38,6 +38,17 @@ The regional gap was +0.13 percentage points (exploratory 95% speaker-ID interva
 
 Run `python digs/001-fisher/replication/stats/check_scores.py` to audit archived totals using only Python. We also refit both Fisher models from cached cepstra with the new tool. All 25,554 predictions per model matched the research implementation locally. This is a consistency check, not independent replication.
 
+### What happened after the paper?
+
+These two follow-ups use the same 3,000 FSDD spoken digits from six speakers, holding out one speaker at a time. We keep them separate from the paper's 15 tasks. The default Fisher Words training command is unchanged.
+
+| Follow-up | Finding | Limitation |
+| --- | --- | --- |
+| [01 · Shuffle frame positions](sandbox/fsdd-shuffle/) | With the same number of features, contiguous windows outperformed independent per-clip shuffles on average. | Changing the training record order moved the gap from 1.23 to 0.73 percentage points. |
+| [02 · Train with white noise](sandbox/fsdd-noise/) | At 15 dB white test noise, replacing duplicate training clips with noisy copies raised regional Fisher accuracy from 78.67% to 86.96%. The equally augmented BiGRU reached 86.97%. | Fisher lost 0.23 points on original audio versus duplication. At 5 dB white noise, the augmented BiGRU led by 3.66 points. |
+
+Check the stored counts without training via `python sandbox/fsdd-shuffle/summary.py` and `python sandbox/fsdd-noise/summary.py`. [Reproduce the noise study from audio](sandbox/fsdd-noise/REPRODUCE.md). Can this training recipe help new speakers in a real café? [Propose a follow-up](https://github.com/nickfast2025/AlgoDig/issues/new?template=follow-up.md).
+
 ## Join in
 
 [Suggest a dig](https://github.com/nickfast2025/AlgoDig/issues/new/choose) with a reference, one proposed change, a fair comparator and a result that would change your mind. English and Chinese are welcome. Our [sigmoid sandbox](sandbox/sigmoid.py) shows why equal segment counts need not mean equal storage.

@@ -18,6 +18,10 @@ jobs:
         run: |
           sha256sum -c SHA256SUMS.txt
           python stats/check_scores.py
+      - name: Check speaker-held-out shuffle and noise counts
+        run: |
+          python sandbox/fsdd-shuffle/summary.py
+          python sandbox/fsdd-noise/summary.py
       - name: Verify the tool and synthetic demo
         run: |
           python -m pip install ./projects/fisher-words

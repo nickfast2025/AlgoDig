@@ -37,6 +37,17 @@ fisher-words evaluate fsdd.npz samples/fsdd/test
 
 **English quick start.** Install the tool above and run the five commands from the repository root. The [standalone exporter](fsdd_split.py) works without scientific Python packages. It converts the pinned FSDD ZIP into per-digit training and test folders without changing the source. The example holds out one speaker, not the standard index split. Use a new directory and model filename for each fold.
 
+## 同一个识词器，接着做两个实验
+
+在 FSDD 上轮流留出六位说话人中的一位。先看[打乱声音片段后，三个时间窗还有用吗](../../sandbox/fsdd-shuffle/)，再看[训练时加入白噪声，测试时能少错多少](../../sandbox/fsdd-noise/)。后者在 15 dB 白噪声测试下让分段版从 78.67% 提高到 86.96%，原声则从 90.17% 变为 89.93%。两项变化都相对等量复制原声的对照组。
+
+加噪只在[实验脚本](../../sandbox/fsdd-noise/REPRODUCE.md)里启用。下方的 `fit` 命令只用你提供的录音。两个实验也可以从仓库根目录直接核对统计，无需下载录音。
+
+```bash
+python sandbox/fsdd-shuffle/summary.py
+python sandbox/fsdd-noise/summary.py
+```
+
 ## 换成自己的声音
 
 准备至少两个词，每段 WAV 只说一个词。比如做一个「开灯 / 关灯」识别器。文件夹名就是标签，可以用中文。每类至少两条，训练集至少六条不同录音。实际使用时尽量多录几个人和几种环境。请让测试者与训练者分开，保留一组始终不参与调参的测试录音。
