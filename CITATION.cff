@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite the software version you used. For experimental results, see the research manuscript in digs/001-fisher."
+title: "AlgoDig: Fisher Words"
+type: software
+authors:
+  - name: nickfast2025
+version: "0.1.0"
+repository-code: "https://github.com/nickfast2025/AlgoDig"
+license: MIT

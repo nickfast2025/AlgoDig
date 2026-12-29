@@ -1,0 +1,80 @@
+![算法考古局 AlgoDig，一只戴着探险帽的鼹鼠从地层中挖出芯片化石](docs/algodig.png)
+
+# 老算法，出来上班了！
+
+**如果把当年被扔掉的信息捡回来，老算法今天还能打吗？**
+
+我们是 **算法考古局 · AlgoDig**。每次从旧论文里挖出一个算法，找出它丢掉了什么，改一个地方，再请今天的对手来比一场。挖到宝就开源，挖到坑就标出来。
+
+[第一件工具](projects/fisher-words/) · [论文 PDF](digs/001-fisher/paper.pdf) · [看完整实验](digs/001-fisher/) · [下一铲挖什么](CONTRIBUTING.md) · [English](README.en.md)
+
+## 001　Fisher Words ｜ 一个词，听三遍？
+
+中文测试里有 530 条录音。老算法听错了 **53** 条，双向 GRU 训练三次，分别听错 **37、37、38** 条。给老算法加三个时间窗，错了 **34** 条。
+
+它其实只听了一遍。
+
+想象你把一段声音拆成一叠卡片，每张记一小段声音的特征。整词 Fisher 把卡片上的数字加起来求平均。**这些卡片已经算好以后，再把它们洗乱，平均值也不会变。** 我们保留整词的平均值，同时给开头、中间和结尾各算一份。老算法就有了粗略的位置感。
+
+| 15 种语言，各做一次十选一 | 整词 | 加三个时间窗 |
+| --- | ---: | ---: |
+| Fisher 向量 + 岭回归 | 83.11% | **85.65%** |
+| 双向 GRU，三次训练取平均 | 84.97% | **85.52%** |
+
+25,554 条测试录音里，Fisher 把 **1,107** 条改对，又把 **564** 条改错，净少错 **543** 条。15 个任务全部改善。其中 11 个从落后变成领先常规 GRU 的三次均值，6 个对每次训练都实现了反超。
+
+<details>
+<summary><b>等等，如果 GRU 也拿到三个时间窗呢？</b></summary>
+
+把对手换成分段 GRU，反超三次均值的任务从 11 个降到 8 个，三次都反超的从 6 个降到 5 个。分段两方语言等权平均只差 0.13 个百分点，探索性 95% 区间为 −0.29 至 +0.72。若先在每种语言内按词等权，GRU 反而领先。
+
+换到更大的英语 35 词任务，分段 Fisher 虽然少错 209 条，仍然落后常规 GRU。最可靠的收获是改进了 Fisher 自己。多三个时间窗也增加了维度，位置和容量各贡献多少仍待验证。
+
+[逐语言结果与局限](digs/001-fisher/) · [查看原始汇总表](digs/001-fisher/replication/stats/languages.csv)
+
+</details>
+
+### 想用它？拿两个词试试
+
+从仓库根目录运行，推荐 Python 3.11。无需显卡或 PyTorch。
+
+```bash
+python -m pip install ./projects/fisher-words
+fisher-words demo
+```
+
+演示会在本地生成两类合成声音，让你先跑通完整流程。再把自己的 WAV 分成 `开灯`、`关灯` 等文件夹，训练一个小词表识别器。输入是已经切好的一个词，模型只能在已学的词里选答案。
+
+**[用自己的录音训练 →](projects/fisher-words/)**　｜　**[打开 Python 实现 →](projects/fisher-words/fisher_words.py)**
+
+### 想核对数字？
+
+```bash
+python digs/001-fisher/replication/stats/check_scores.py
+```
+
+这条命令仅用 Python 标准库，核对汇总统计。想从原始录音开始，请读[重跑指南](digs/001-fisher/replication/README.md)。下载仓库后也可以离线打开 [docs/index.html](docs/index.html)，切换对手，看看是哪几种语言改变了排名。
+
+**学术基础**　nickfast2025，[Temporal Pooling for Fisher Vectors and Bidirectional GRUs in 15 Spoken-Word Tasks](digs/001-fisher/paper.pdf)。作者研究报告，尚未经过同行评审或独立复现。实验使用 [MLCommons MSWC](https://mlcommons.org/datasets/multilingual-spoken-words/) 构建的 15 个独立任务，各自训练，不能外推到连续听写或大模型。
+
+## 试掘区 ｜ 一次差点宣布的胜利
+
+给 Sigmoid 查表法重新安排 16 段的位置，最大误差小了约 74%。先别急着庆祝，**横坐标的内存算了吗？**
+
+[自己跑 65,536 个输入，看结论怎么翻转 →](sandbox/)
+
+## 下一铲，谁来挖？
+
+| 线索 | 准备怎么验 |
+| --- | --- |
+| 语音 · 三个窗真的有用吗？ | 保持向量同样长，把连续窗口换成随机分组，分清顺序和容量。 |
+| 图像 · 衣服挪两格，HOG 还认得吗？ | 比较原版、位置容错版和小型 CNN，给三方相同的平移样本。 |
+| 搜索 · 老检索器能不能读懂词组？ | 给 BM25 加相邻词信息，在同一语料上与原版和向量检索比较。 |
+
+以上是待检验的问题。欢迎在 [Issues](https://github.com/nickfast2025/AlgoDig/issues/new/choose) 里推荐一个被遗忘的算法，或贴出一次没能复现的结果。[参与指南](CONTRIBUTING.md)
+
+---
+
+起点是翁家翌（Jiayi Weng）的视觉实验 [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/)。我们把问题带到语音里，再把实验做成可用的工具。项目独立发起。OpenAI Codex 参与了实验、实现、核查和写作。吉祥物是鼹鼠「刨根」。
+
+[原创代码采用 MIT](LICENSE) · [论文、数据、插画与致谢](NOTICE.md)

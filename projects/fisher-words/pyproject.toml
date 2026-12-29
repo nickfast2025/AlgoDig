@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "algodig-fisher-words"
+version = "0.1.0"
+description = "Compare whole-word and regional Fisher vectors on isolated WAV recordings"
+readme = "README.md"
+authors = [{name = "nickfast2025"}]
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "scikit-learn>=1.4", "threadpoolctl>=3.1"]
+
+[project.scripts]
+fisher-words = "fisher_words:main"
+
+[tool.setuptools]
+py-modules = ["fisher_words"]

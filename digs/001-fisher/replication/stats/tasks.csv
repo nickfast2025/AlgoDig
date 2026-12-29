@@ -1,0 +1,23 @@
+﻿language,eligible,exclusions,word_0,word_1,word_2,word_3,word_4,word_5,word_6,word_7,word_8,word_9
+ar,1,,إلى,على,هذا,ذلك,هذه,هناك,كان,أنا,إنه,هنا
+br,1,,eus,ket,bet,gant,mañ,war,emañ,mat,din,sur
+cs,1,,jsem,tak,ale,jsou,pro,jak,není,byl,jen,jako
+el,0,train_n<1000,και,του,δεν,τον,που,είπε,από,μου,βασιλόπουλο,στην
+et,1,,kui,see,aga,ning,oma,oli,mis,või,seda,nii
+fy-NL,1,,fan,dat,net,mei,foar,der,oan,nei,wol,wat
+ga-IE,1,,agus,sin,bhfuil,bhí,raibh,anseo,maith,seo,mór,leis
+ia,0,"test_n<200, train_people<40, test_people<20, test_min<5",non,que,ille,del,pote,pro,iste,isto,illa,plus
+id,1,,saya,ini,tidak,dia,tom,ada,yang,itu,aku,akan
+ky,1,,бул,менен,деп,эле,деди,мен,бир,алар,керек,эмес
+lt,0,"train_n<1000, test_n<200, train_people<40, test_people<20, train_min<30, train_min_people<8, test_min<5",buvo,yra,nuo,metu,pat,iki,kaip,daug,tapo,arba
+lv,0,test_people<20,kas,man,vai,tev,tas,par,viņš,mani,nav,esmu
+mn,1,,гэж,байна,энэ,тэр,нэг,хүн,бол,байсан,байх,дээ
+mt,1,,dan,tal,qed,din,fil,kien,dawn,hija,jien,hemm
+rm-sursilv,1,,quei,ina,per,era,che,ella,cun,dalla,jeu,dil
+ro,0,"train_people<40, test_people<20",este,acest,lucru,mai,trebuie,sunt,această,aceasta,pentru,fost
+sah,0,"train_n<1000, train_people<40, test_people<20, train_min<30",диэн,эрэ,баран,үһү,онтон,кыыс,суох,курдук,киһи,буолан
+sl,0,"test_n<200, train_people<40, test_people<20, test_min<5",kaj,sem,lahko,tako,ali,zakaj,kot,ljubezen,ima,kako
+sv-SE,1,,det,jag,att,inte,har,mig,med,dig,och,han
+tr,1,,bir,iki,ancak,var,çok,beş,bin,değil,ise,yüz
+uk,1,,про,для,так,тому,від,він,але,було,цього,мене
+zh-CN,1,,日本,大学,公司,可能,列表,政府,发展,一些,学院,提供

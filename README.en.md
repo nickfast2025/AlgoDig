@@ -1,0 +1,43 @@
+# AlgoDig · Old algorithms, new jobs
+
+[中文](README.md) · [Install Fisher Words](projects/fisher-words/) · [Paper](digs/001-fisher/paper.pdf) · [Reproduction](digs/001-fisher/replication/README.md)
+
+What information did a classic algorithm discard? Restore one piece, give a capable baseline the same advantage and report where the idea breaks. Each dig pairs a research question with a tool you can use.
+
+## Dig 001 · Fisher Words
+
+Classify isolated WAVs on CPU, with no neural network or pretrained weights. In a Python 3.11 environment, from the repository root:
+
+```bash
+python -m pip install ./projects/fisher-words
+fisher-words demo
+```
+
+The smoke test uses synthetic sweeps. For real audio, put one spoken word per WAV file in `samples/train/<label>/` and `samples/test/<label>/`. Use at least two classes with at least two clips each and six distinct training clips in total. Separate speakers. The classifier always picks a known word.
+
+```bash
+fisher-words fit model.npz samples/train
+fisher-words predict model.npz samples/test/on/01.wav
+fisher-words evaluate model.npz samples/test
+```
+
+The model reports whole-word and regional predictions side by side. Only load trusted files. Exact matches of training features are rejected in evaluation. You still need to check speaker separation and near duplicates.
+
+### Evidence
+
+nickfast2025, [Temporal Pooling for Fisher Vectors and Bidirectional GRUs in 15 Spoken-Word Tasks](digs/001-fisher/paper.pdf), unreviewed research manuscript. We trained separate ten-way classifiers in each language. Adding three overlapping regions reduced Fisher errors from 4,919 to 4,376 over 25,554 test clips. The original Fisher model started below the whole-word BiGRU three-seed mean and crossed above it in 11 tasks. Six crossed for every seed.
+
+| Language-macro accuracy | Whole | Whole + regions |
+| --- | ---: | ---: |
+| Fisher | 83.11% | 85.65% |
+| BiGRU | 84.97% | 85.52% |
+
+The regional gap was +0.13 percentage points (exploratory 95% speaker-ID interval −0.29 to +0.72). Weighting words equally within each language reversed the ranking. The change also increases dimensionality. No general superiority or equivalence is claimed.
+
+Run `python digs/001-fisher/replication/stats/check_scores.py` to audit archived totals using only Python. We also refit both Fisher models from cached cepstra with the new tool. All 25,554 predictions per model matched the research implementation locally. This is a consistency check, not independent replication.
+
+## Join in
+
+[Suggest a dig](https://github.com/nickfast2025/AlgoDig/issues/new/choose) with a reference, one proposed change, a fair comparator and a result that would change your mind. English and Chinese are welcome. Our [sigmoid sandbox](sandbox/sigmoid.py) shows why equal segment counts need not mean equal storage.
+
+Inspired by Jiayi Weng's [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/). OpenAI Codex assisted with research and development. [MIT for original software](LICENSE) · [Credits and scope](NOTICE.md)

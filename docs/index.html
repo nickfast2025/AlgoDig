@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>算法考古局 · 给对手也加三个窗</title>
+<style>
+:root{--ink:#14293d;--green:#086a62;--clay:#a43d16;--paper:#fff8e7;--rule:#ded4bb}
+*{box-sizing:border-box}body{margin:0;background:#f4ebd7;color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:890px;margin:24px auto 52px;background:var(--paper);box-shadow:0 6px 25px #3b2e1812}
+img{display:block;width:100%}article{padding:4% 6%}small{font:bold 13px monospace;letter-spacing:.09em;color:var(--clay)}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.3;margin:.28em 0}p{margin:.6em 0 1.2em}
+nav{display:flex;flex-wrap:wrap;gap:9px}button{font:inherit;font-weight:650;color:var(--ink);border:1px solid currentColor;padding:.55em .85em;border-radius:6px;background:none;cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--ink)}button:focus-visible{outline:3px solid #ef7320;outline-offset:3px}
+#summary{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--rule);padding:18px 0;margin:24px 0}
+b{display:block;font:bold clamp(23px,5vw,40px)/1.25 ui-monospace,monospace;color:var(--green)}#summary div+div{border-left:1px solid var(--rule);padding-left:1.5em}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr .9fr;gap:4px;align-items:center;text-align:right;border-bottom:1px solid var(--rule);padding:9px 0;font-variant-numeric:tabular-nums}
+.row span:first-child{text-align:left}#rows{margin:12px 0 20px}.yes{color:var(--green);font-weight:bold}.no{color:var(--clay)}
+a{color:var(--green);font-weight:650}footer{padding-top:18px;border-top:1px solid var(--rule);font-size:14px}
+@media(max-width:650px){main{margin:0 auto}article{padding:6% 4%}.row,#summary,button{font-size:13px}#summary div+div{padding-left:9px}.row{grid-template-columns:.85fr 1fr .8fr 1fr 1fr;font-size:12px}#summary{gap:4px}}
+</style>
+<main>
+<img src="algodig.png" alt="算法考古局 AlgoDig">
+<article>
+<small>FIELD NOTES &nbsp; / &nbsp; 001 &nbsp; · &nbsp; FISHER WORDS</small>
+<h1>给对手也加三个窗，结果还一样吗？</h1>
+<p>15 种语言，15 个独立的十选一任务。固定同一批 25,554 条录音和两个 Fisher 模型，试着换一下对手。</p>
+<nav aria-label="选择比较对象"><button type="button" aria-pressed="true">常规双向 GRU</button><button type="button" aria-pressed="false">分段双向 GRU</button></nav>
+<section aria-live="polite"><div id="summary"></div><p id="note"></p></section>
+<div id="rows" role="table" aria-label="各任务准确率，百分比"></div>
+<p>只把「整词 Fisher &lt; 对手三次平均 &lt; 分段 Fisher」计为反超。数字为准确率（%），比较使用未舍入的计数。“三次都反超”要求每个随机种子单独满足条件。总差值按语言等权计算。</p>
+<footer>这里切换的是已归档的预测汇总。常规与分段 GRU 使用相同的三个训练种子。实测排名不代表统计显著性。<br>
+<a href="../digs/001-fisher/paper.pdf">读论文</a>　<a href="../digs/001-fisher/replication/stats/languages.csv">查看 CSV</a>　<a href="https://github.com/nickfast2025/AlgoDig">项目主页</a></footer>
+</article></main>
+<script>
+const results = [["cs", 3020, 360, 322, [2676, 2713, 2717], [2715, 2679, 2709]], ["uk", 1034, 71, 56, [966, 964, 962], [966, 952, 965]], ["et", 1673, 253, 234, [1427, 1428, 1424], [1426, 1436, 1437]], ["tr", 1854, 290, 272, [1614, 1599, 1617], [1617, 1617, 1620]], ["mn", 1563, 250, 208, [1341, 1344, 1340], [1350, 1348, 1363]], ["ky", 974, 228, 175, [783, 772, 786], [815, 803, 810]], ["ar", 1101, 187, 142, [923, 917, 922], [934, 931, 930]], ["fy-NL", 1502, 314, 281, [1218, 1221, 1218], [1217, 1213, 1209]], ["sv-SE", 5809, 1828, 1755, [4099, 4033, 4079], [4036, 4007, 4089]], ["mt", 1152, 241, 223, [917, 904, 910], [924, 910, 916]], ["id", 3315, 474, 373, [2919, 2938, 2941], [2970, 2984, 2951]], ["br", 812, 158, 129, [684, 679, 682], [673, 679, 673]], ["rm-sursilv", 837, 177, 145, [672, 679, 705], [709, 698, 694]], ["ga-IE", 378, 35, 27, [352, 348, 351], [358, 351, 354]], ["zh-CN", 530, 53, 34, [493, 493, 492], [494, 495, 492]]]; // DATA
+const buttons = document.querySelectorAll("button");
+function compare(which){
+  let count=0, robust=0, gap=0;
+  const rows=[];
+  for(const [name,n,errors,after,plain,regional] of results){
+    const w=n-errors, r=n-after, seeds=which?regional:plain;
+    const g=seeds.reduce((x,y)=>x+y,0);
+    const crossed=3*w<g && g<3*r;
+    count+=Number(crossed);
+    robust+=Number(seeds.every(x=>w<x && x<r));
+    gap+=(r-g/3)*100/n;
+    const fmt=x=>(x*100/n).toFixed(2);
+    const label = crossed?"反超":3*w>g?"原已领先":3*r<g?"仍落后":"有平局";
+    rows.push([name,fmt(w),fmt(g/3),fmt(r),label]);
+  }
+  return {count,robust,gap:gap/results.length,rows};
+}
+function show(which){
+  buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(which===i)));
+  const {count,robust,gap,rows}=compare(which);
+  const metrics=[[count+"/15","按均值反超"],[robust+"/15","三次都反超"],["+"+gap.toFixed(2),"差值（百分点）"]];
+  document.getElementById("summary").innerHTML=metrics.map(([n,t])=>"<div><b>"+n+"</b>"+t+"</div>").join("");
+  document.getElementById("note").textContent=which?
+    "两边都分段，平均差距缩小到 0.13 个百分点。按说话人标识重采样的探索性 95% 区间为 −0.29 至 +0.72。先按词等权时，GRU 反而领先。":
+    "整词 Fisher 在 11 个任务上从落后变成领先。马耳他语原来就领先，捷克语、土耳其语和瑞典语加窗后仍落后。";
+  rows.unshift(["语言","整词 F",which?"分段 G":"常规 G","分段 F","结果"]);
+  document.getElementById("rows").innerHTML=rows.map((row,i)=>'<div class="row" role="row">'+row.map(t=>'<span role="'+(i?'cell':'columnheader')+'" class="'+(t==='反超'?'yes':t==='仍落后'?'no':'')+'">'+t+'</span>').join("")+'</div>').join("");
+}
+buttons.forEach((b,i)=>b.addEventListener("click",()=>show(i)));
+show(0);
+</script>
+</html>

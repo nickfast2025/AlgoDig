@@ -1,0 +1,489 @@
+{
+  "ar": {
+    "splits_sha256": "11c4518497f245d04f7099a81d55e0d050f884aae193ad0340858f5534c25014",
+    "audio_sha256": "46f793a8e2c38a173c424a08e3fe5b7289e7a675b1b94832a18885a187902be2",
+    "eligible": true,
+    "vocabulary": [
+      "إلى",
+      "على",
+      "هذا",
+      "ذلك",
+      "هذه",
+      "هناك",
+      "كان",
+      "أنا",
+      "إنه",
+      "هنا"
+    ],
+    "arrays": {
+      "train/cep.npy": "080faf0b5f8ddfdb648e2512c78ef3ef2d7ce9dbd315406770d3c697dc3de560",
+      "train/ids.npy": "634d9a6272ef40f7531b3d06014678a951dc051305235df6ea5afea32f4be4d1",
+      "train/labels.npy": "7098898e9da0fe372c1117235de643136ccb875a642281cacbaeb30f42769dbe",
+      "test/cep.npy": "c9e47118f3021b9674271d3487a7bce2c82ab8a6267d8d579f7534151f460c5b",
+      "test/ids.npy": "aff8258935696ea051d03ff0950629340accb88479e164d6e38bf9450a7102de"
+    },
+    "predictions_sha256": "5905ca6fa2c82567c58a34ba028a98a022e7867a07562520bc860ff0e623d672"
+  },
+  "br": {
+    "splits_sha256": "865c4c7e87d17c27c2260e3f51bf6d1a1518d37e5107ea8e71e76b2968bdd884",
+    "audio_sha256": "0e8e2ba8dcf5dce9479606d1b25433695eeb54bfcb566c9f299b80d9faa9df4f",
+    "eligible": true,
+    "vocabulary": [
+      "eus",
+      "ket",
+      "bet",
+      "gant",
+      "mañ",
+      "war",
+      "emañ",
+      "mat",
+      "din",
+      "sur"
+    ],
+    "arrays": {
+      "train/cep.npy": "b25507bf1247010b8fa8d4c649292ab211faac8e0412a8d1e8e7c7c7325afc7c",
+      "train/ids.npy": "b533085305fc3e01dab6d0f907f4d60506f14f63843751761abfd68d8c9861ca",
+      "train/labels.npy": "78fae21162a2e57a7d638321ba09750592b9776befa0f6d9759d40fa5c72acb8",
+      "test/cep.npy": "b01e152d6f8b1e6dffd9e063009f338123067d6f843e61ed66b384949a0edd2e",
+      "test/ids.npy": "3ed2c811404b891ceb24737e9c86c1c174e40e7e303055b47519fbda28f110ea"
+    },
+    "predictions_sha256": "ce3741782b5c54c85f5022b1c7e4267770a6d6f9698ab4c1913a6bd4eff579fe"
+  },
+  "cs": {
+    "splits_sha256": "33f14f1a83f1495c77ff6b3bdacf373d3674a8aec42c15db9b22a2cc8493fba8",
+    "audio_sha256": "2fe469ac204a6b12abd9579fc808dccb23dbb3ea723c58c2985f3f971354eb41",
+    "eligible": true,
+    "vocabulary": [
+      "jsem",
+      "tak",
+      "ale",
+      "jsou",
+      "pro",
+      "jak",
+      "není",
+      "byl",
+      "jen",
+      "jako"
+    ],
+    "arrays": {
+      "train/cep.npy": "7aa00566325af501c8c4a53205e231b9a9ed7858716ceb3e9dc2837a46b4f932",
+      "train/ids.npy": "e1ba9a18ce58b31108d2e283f555766464eabf50ff317f92d2959b8fe6406143",
+      "train/labels.npy": "60389e500079b13de51a59f2c212f6fda79525d79da7fc52c580fa81559e3cdd",
+      "test/cep.npy": "7b50a17ffb623a47fbde1ccc7e3298991ea157f3473d57d83865358893556101",
+      "test/ids.npy": "1b1bb71633022d1e4052f1b8452f13fbc25634f1a275690a2cdc73b6a488539e"
+    },
+    "predictions_sha256": "69ce5f76a420c9f70a548f8709f4db09b3503318a2ebf387b55ab449a57ef705"
+  },
+  "el": {
+    "splits_sha256": "9e0a1c346a33ba1a5f8ab0a6e425f9fe6f047b5084db7da5255f195356b751b2",
+    "eligible": false,
+    "vocabulary": [
+      "και",
+      "του",
+      "δεν",
+      "τον",
+      "που",
+      "είπε",
+      "από",
+      "μου",
+      "βασιλόπουλο",
+      "στην"
+    ]
+  },
+  "et": {
+    "splits_sha256": "9bffabea0a6905ac081aa54a036defff4fb7cfb2d09986e39457ae66caa54f23",
+    "audio_sha256": "adf97be1e9f586401b3ae5c0d8e1a6027aa1ac146cbceca340ee9420cb9517a6",
+    "eligible": true,
+    "vocabulary": [
+      "kui",
+      "see",
+      "aga",
+      "ning",
+      "oma",
+      "oli",
+      "mis",
+      "või",
+      "seda",
+      "nii"
+    ],
+    "arrays": {
+      "train/cep.npy": "d4b47a55e5f092b72c965943c8640e3d627abd29a7eff7c88a8d500f92924866",
+      "train/ids.npy": "0750184a153e6e36845932414e5fe2ea8c26c5241151bbc07afbdaa865101d6d",
+      "train/labels.npy": "d9266a9438b00a64b2ca487028724423c1ce1331f6b8f0fb6120ac6af82c4ab3",
+      "test/cep.npy": "87624b6b21c422b70b1ed6c2d6065be827792db9ec6f6ae69115b30d919bf5da",
+      "test/ids.npy": "12de952daf767a322c0b07868e5018e2b7faa59678b948f0bf5f6aeaa20cb3b0"
+    },
+    "predictions_sha256": "c3118425cc38f7c490e1ff60a5f6ea868fa91334ebdcdaf16b243ba27cc478fd"
+  },
+  "fy-NL": {
+    "splits_sha256": "efc89686579682bcd07d2fc6bd53e53b887b25833d67acc615067500e37f7f6b",
+    "audio_sha256": "685f87a2e756fc4afee61bc0f54f9c3e6eb97e89e2da84dd778daba82ff838e6",
+    "eligible": true,
+    "vocabulary": [
+      "fan",
+      "dat",
+      "net",
+      "mei",
+      "foar",
+      "der",
+      "oan",
+      "nei",
+      "wol",
+      "wat"
+    ],
+    "arrays": {
+      "train/cep.npy": "542843c86efb06d8a31df45c54898cf9d2473a7c5e99337e0fdc62ad0299e978",
+      "train/ids.npy": "ea03e4c9fa1c5480975c5e78fa926e01d8f6a3af44fd4c27fb8e164ff0f52335",
+      "train/labels.npy": "5af137a1e72a7845dc6621d3c33fb70636def8d872606bfd2d56fbfd42a98797",
+      "test/cep.npy": "11f5fa81dc33ee46b31ca2175154ce5d20829a6b3d8d98ab68cc3e29257716e9",
+      "test/ids.npy": "6c9ca91a97607f1886e516c1c63d0d07d022515e5332c4f49e97db9456a8b23c"
+    },
+    "predictions_sha256": "4ba4272ed6b24793d6ffb12ce5a7b2bef3622e05223c62ec2c790f1db2da7f6c"
+  },
+  "ga-IE": {
+    "splits_sha256": "f392bfce82f035dfd12b6b879d5f3063190bdb146dab2ccb638e40cb082c01f7",
+    "audio_sha256": "ea1c5bb82f3717b2d40b1098ea6fb80a352ace123c017f59de1f0709c9dff024",
+    "eligible": true,
+    "vocabulary": [
+      "agus",
+      "sin",
+      "bhfuil",
+      "bhí",
+      "raibh",
+      "anseo",
+      "maith",
+      "seo",
+      "mór",
+      "leis"
+    ],
+    "arrays": {
+      "train/cep.npy": "f312761e86f63e3f074858c70f29cd60aa5cf8bee601b5cdd5b305e99636e82e",
+      "train/ids.npy": "cdbf4d0813542022cb17c337962daeb4a944c5e9f5e23db2c5b5bb88b2f0d0e4",
+      "train/labels.npy": "eaf8348abae0922e3507b8d998a7633b30732867d16c48aaecc4a1bbbd5257b9",
+      "test/cep.npy": "1ac0b7241ee4b7279235badc443e574b2b88b154402e6a0dfce66ce4053575d9",
+      "test/ids.npy": "fc7e5d90890b8d06a30169cf0c6c96b50877a11812a8937aaf23559b040dc17c"
+    },
+    "predictions_sha256": "346ce8b2220d4448571d9dec9c8c4fdecfac41d1f136dae355ca9529494a1c0a"
+  },
+  "ia": {
+    "splits_sha256": "4a8bde4ed0682e2079255812cd1cbeec3f3af3db1578b893959df9410dc63861",
+    "eligible": false,
+    "vocabulary": [
+      "non",
+      "que",
+      "ille",
+      "del",
+      "pote",
+      "pro",
+      "iste",
+      "isto",
+      "illa",
+      "plus"
+    ]
+  },
+  "id": {
+    "splits_sha256": "80f5cb2deafa5c352ff45c9a33dd5b60817b72f7ac14c53ff84d07a3b1d45a9c",
+    "audio_sha256": "3897d9b174a9385dd5b13a012a5a8c981fcf12b04b74419f2249a7fa14194768",
+    "eligible": true,
+    "vocabulary": [
+      "saya",
+      "ini",
+      "tidak",
+      "dia",
+      "tom",
+      "ada",
+      "yang",
+      "itu",
+      "aku",
+      "akan"
+    ],
+    "arrays": {
+      "train/cep.npy": "c9fb72054e97698252395f194ff541922dab5fdd1288b945f4bab1c25d592d65",
+      "train/ids.npy": "36999ca8469f1346ee7c03d3e974c4a644556dc8a88326eb79e2e617d705a4c9",
+      "train/labels.npy": "004bf1ce1840707230581d1e365f56ebfded4a6dda6c44d9686e30d7003ca93a",
+      "test/cep.npy": "982c12a7f0fa35992b18d72f4b679581c736e4ab1befb43b33e41b281e940e32",
+      "test/ids.npy": "eeeb8f89d580a9aeb2f47ac2f4c5fe661396d1bbefae8a3e214038db4173e8a0"
+    },
+    "predictions_sha256": "63f28a22fc1798c258b550dbebf67f38d9a36f01876e4bf189fd8b5045ca0e9e"
+  },
+  "ky": {
+    "splits_sha256": "23b5000e2e99d7e68d353909f25d4f0467876dc89d624eacca89b3999453fc27",
+    "audio_sha256": "9d29776f006088c061d3bc36befc47bbc63081b3e063f05cc032ffdf895dc9bf",
+    "eligible": true,
+    "vocabulary": [
+      "бул",
+      "менен",
+      "деп",
+      "эле",
+      "деди",
+      "мен",
+      "бир",
+      "алар",
+      "керек",
+      "эмес"
+    ],
+    "arrays": {
+      "train/cep.npy": "45d9b62996f325df7c9d0446e694156b444edea0df0c2be31d7c49f995af09b8",
+      "train/ids.npy": "1664b1b91f9a0bbbe4fc77245443689b8059bdcd4acd6e0cbf26ce2d7ea29a64",
+      "train/labels.npy": "f042db1c0e68e2bbe477d151b2c8d1b35fcd35adb3cf975b8278e74fcdc53411",
+      "test/cep.npy": "43fc816b20669a17cbd0371c37b8a70bb4e6ecc1be0faa54287afab76335e479",
+      "test/ids.npy": "235768b1dca185038216c563c4f063fc6ce2e03c8f998377983b717aee14a985"
+    },
+    "predictions_sha256": "b9048bbaa7bfc5e0f8c96ba95c9b0e25861da12adcb72134e5bca4eb460d632a"
+  },
+  "lt": {
+    "splits_sha256": "8b61caa348e4218651153606156acf64916fe0fee49281372a32c08dc193a80b",
+    "eligible": false,
+    "vocabulary": [
+      "buvo",
+      "yra",
+      "nuo",
+      "metu",
+      "pat",
+      "iki",
+      "kaip",
+      "daug",
+      "tapo",
+      "arba"
+    ]
+  },
+  "lv": {
+    "splits_sha256": "7b01824870a04e85a245533e3d3653dba2a6dfe961a98700fca84ab2068849a2",
+    "eligible": false,
+    "vocabulary": [
+      "kas",
+      "man",
+      "vai",
+      "tev",
+      "tas",
+      "par",
+      "viņš",
+      "mani",
+      "nav",
+      "esmu"
+    ]
+  },
+  "mn": {
+    "splits_sha256": "35c91c1b47c269154947a82b8430d153f51bf0c77a38a19b2d38873c84cf8e1a",
+    "audio_sha256": "35fb07f75c80e45af9332b701a74cfa883de3e9531b0dfd1114e18336ca123a9",
+    "eligible": true,
+    "vocabulary": [
+      "гэж",
+      "байна",
+      "энэ",
+      "тэр",
+      "нэг",
+      "хүн",
+      "бол",
+      "байсан",
+      "байх",
+      "дээ"
+    ],
+    "arrays": {
+      "train/cep.npy": "607744e1d02b11bb5eb3375aba9727f8642f77ae2d7a42ca3e9fa76695e17c56",
+      "train/ids.npy": "f2f126f276a7f7bbf48455a2ee75e9483b8b3d7dc5b4e75efb6fd67de522cdb4",
+      "train/labels.npy": "4f1fa7a6822f466088ee9f6ef59a43334bed9ba6821c22f5f38543720e8d252f",
+      "test/cep.npy": "31513c4f35fc0e5ba02ca514c20ff8801b8e0a7ab82a5eed603e94957ad22751",
+      "test/ids.npy": "aac244e7cce6c0fad256374c71dba746d4591a177310443b51c2c31608fc9fb4"
+    },
+    "predictions_sha256": "d97d2b0c72b94945d45261ee3c20d72567b0938ed96fdfa18422292794500ff2"
+  },
+  "mt": {
+    "splits_sha256": "d2db2176546bd892b2ec279cfdfce131f9db78076818c6ec06b9031851a5d28b",
+    "audio_sha256": "caa09059c1b762e5891780204983d1de8d654d64b63b7b0fe00a823b169e395a",
+    "eligible": true,
+    "vocabulary": [
+      "dan",
+      "tal",
+      "qed",
+      "din",
+      "fil",
+      "kien",
+      "dawn",
+      "hija",
+      "jien",
+      "hemm"
+    ],
+    "arrays": {
+      "train/cep.npy": "728ec549553fddbe404d3533074524692ffca94ce82ca1a233ac7e1b95a143e1",
+      "train/ids.npy": "1a4c617590e8f1c42d1eb3852f5d4b3853cc5db3b8505f586c35562ff4d47f46",
+      "train/labels.npy": "8ea4ee0b9c3a3ca1a8b56ef34fe8692a0b33d749bbdf7e61552528050f7ebf9a",
+      "test/cep.npy": "09eac12fd457ae25578f397930370782e2d9a94321227755ce5c239129a41452",
+      "test/ids.npy": "06b69f8882265368c6f8bf48cbb8e56059cd1eed346caacf7158dc216ae933e7"
+    },
+    "predictions_sha256": "c0bf544f2acac42bddd428049e239cd8a55fb590301236f739040bdea7efa8e8"
+  },
+  "rm-sursilv": {
+    "splits_sha256": "67852fc7f8b17cd37e5801e72e1e579b5fd78abce567c4576bb3c38ec19ef8e9",
+    "audio_sha256": "9933d95b4d2d16638e9fb50c47fbe33895d2c9256187d90cb04a4c788dc1ba1d",
+    "eligible": true,
+    "vocabulary": [
+      "quei",
+      "ina",
+      "per",
+      "era",
+      "che",
+      "ella",
+      "cun",
+      "dalla",
+      "jeu",
+      "dil"
+    ],
+    "arrays": {
+      "train/cep.npy": "ba9001f42f945125374fb90986333eb8e9c5fddee22c7c7802f3146682251fd9",
+      "train/ids.npy": "f7c6bf935f6076a8bb37a4d73aa471b45818bafc0dfc99635e17fe9d8767c4ae",
+      "train/labels.npy": "ff3d13f6246e8d8afef3c25ecd18ef10fb6c2c5bb66ba69b6a254d45ba130547",
+      "test/cep.npy": "52db74322309df8bb7848b7615ec3a43b28b273cd392a82ae3734e4f8264cd7e",
+      "test/ids.npy": "7a9f02203a25bb9b537ddceeee3b8e23f78b80069fa2291f8b7c63fe0caf0303"
+    },
+    "predictions_sha256": "2cd05e45aa9b9641165360b94aa4eb24a0c469a9080c38cf701fc9d437cf4374"
+  },
+  "ro": {
+    "splits_sha256": "94884c76090b8c7c80d600f36198627f2d145f75f39b3651a65ece5027fe8148",
+    "eligible": false,
+    "vocabulary": [
+      "este",
+      "acest",
+      "lucru",
+      "mai",
+      "trebuie",
+      "sunt",
+      "această",
+      "aceasta",
+      "pentru",
+      "fost"
+    ]
+  },
+  "sah": {
+    "splits_sha256": "f34b184b6475751698a5607b3bc660b024cc609e21b75201bd273c1602ef6dec",
+    "eligible": false,
+    "vocabulary": [
+      "диэн",
+      "эрэ",
+      "баран",
+      "үһү",
+      "онтон",
+      "кыыс",
+      "суох",
+      "курдук",
+      "киһи",
+      "буолан"
+    ]
+  },
+  "sl": {
+    "splits_sha256": "26c677337e1c6feb27b0f0423b467175412b8029206b7d32ab4c9ff9c8ebbcc2",
+    "eligible": false,
+    "vocabulary": [
+      "kaj",
+      "sem",
+      "lahko",
+      "tako",
+      "ali",
+      "zakaj",
+      "kot",
+      "ljubezen",
+      "ima",
+      "kako"
+    ]
+  },
+  "sv-SE": {
+    "splits_sha256": "187bd0267e8470b6142f4c390d3f47906b5ec1032d2b358aa1767c2c59280384",
+    "audio_sha256": "2cf17a34c9b7d330ae155d80cdd62e2178d5d25d7554a9dc978a05eab001a2d2",
+    "eligible": true,
+    "vocabulary": [
+      "det",
+      "jag",
+      "att",
+      "inte",
+      "har",
+      "mig",
+      "med",
+      "dig",
+      "och",
+      "han"
+    ],
+    "arrays": {
+      "train/cep.npy": "665856d2b08e91737230821db0a4263e0fa163624820b04af5a0ee69cd6f4b8d",
+      "train/ids.npy": "21e771645f23df417a3812dd3f0b14e8df301759ede249800b07243ab267b1d9",
+      "train/labels.npy": "a068f2e3fa302267299c41453d4683bb8634be1116ef15b007e1bdcaca73801c",
+      "test/cep.npy": "1670a21bedac7c17f1e765c1a2a0dfc09244c5fe3771675f51f40067523d1b89",
+      "test/ids.npy": "00bfe591871e00b7c11e099caf4c07a093dc5ac87e12c0df1198aaac203b752c"
+    },
+    "predictions_sha256": "b7d0bdd913837463c80a0986ea46b86a5d02eac55b603a9d94f7feee35f3aec0"
+  },
+  "tr": {
+    "splits_sha256": "dc7b3525667505c3963c38f27df04bb31ef9597a6230906fa407f1b0336a430e",
+    "audio_sha256": "7806b95f87e4c6c5c16765e9cb64219c9ab94b8102bec92c0803060c63db4d10",
+    "eligible": true,
+    "vocabulary": [
+      "bir",
+      "iki",
+      "ancak",
+      "var",
+      "çok",
+      "beş",
+      "bin",
+      "değil",
+      "ise",
+      "yüz"
+    ],
+    "arrays": {
+      "train/cep.npy": "052a7cce79bda29854afa58109c8f01517e924e7f7e91392c2e974a0e6296cf4",
+      "train/ids.npy": "47f7ebbb90d56157a6c35ab6afd9506f3b3e8c71936b519d155c289be6912ab3",
+      "train/labels.npy": "9efc59e50c3037d56cb804d149c4ab4524d3c03b99ccaa49dbdaee0b563b629d",
+      "test/cep.npy": "95cd8ed72e26e10f893d8232ccc4941d1d2e455fb708c594d180f381160ac334",
+      "test/ids.npy": "51db9d6920ccab36736048d061d8f1e00a1c3f83f3acdc3646705cc5cb95b811"
+    },
+    "predictions_sha256": "e4a5efc2a31e09626d79cc1b4519f9e05dcd777d05fd00d490f8aa0fc32e0738"
+  },
+  "uk": {
+    "splits_sha256": "5988040fe57933af5d3f93bf88f598e84c7f2795a1f49eb4c8cd3c58c7ae795c",
+    "audio_sha256": "f039e5537cddb0dfe0442bf57cd4289e751034b7822e23b4593312b484648476",
+    "eligible": true,
+    "vocabulary": [
+      "про",
+      "для",
+      "так",
+      "тому",
+      "від",
+      "він",
+      "але",
+      "було",
+      "цього",
+      "мене"
+    ],
+    "arrays": {
+      "train/cep.npy": "eff29cc240b67187275e29cc0be7997804dbb48ada4984601b810717395def49",
+      "train/ids.npy": "d970af0fb0db24106b365e825e4360530a8bcfdb98d7062e936900422b17072b",
+      "train/labels.npy": "68150ab185b3e130355eba6d9e710200211b2801bd7cc855fe67df37be3b9c67",
+      "test/cep.npy": "fc2ca664df9444699dddaf76a1aa99d5de75f3dc6678d5c0d53a78e814ba24ec",
+      "test/ids.npy": "4774640c6029df91a2f4b2ea58157a8dd6452d44a035d05ccfb5a8abefd645a8"
+    },
+    "predictions_sha256": "6305e4f69cf6aa25c60add0b695f7b371397da5a7cb5f39d32f5d7aeb42c4031"
+  },
+  "zh-CN": {
+    "splits_sha256": "fd1ccbce81fff21b8ccc559ea43b7a6e6ab0442f0ca89097d4e52b739696503b",
+    "audio_sha256": "4b6e18ca59ca536e5954053b5245ee111f7638ed940a35c77a14a9ff898d352b",
+    "eligible": true,
+    "vocabulary": [
+      "日本",
+      "大学",
+      "公司",
+      "可能",
+      "列表",
+      "政府",
+      "发展",
+      "一些",
+      "学院",
+      "提供"
+    ],
+    "arrays": {
+      "train/cep.npy": "604b377228288c8290dad10a654dd0c9249c82a2b9370e7a129c205ef390a2ed",
+      "train/ids.npy": "d64da9da206b69e1635df25a8c43fc882f667169783e54b7d88b5afab0e8ee0b",
+      "train/labels.npy": "db59692bcdd21903614f64bd66cbc8b6503363330cb4d1299f7d1bf30949e253",
+      "test/cep.npy": "3148b23196b8a18841a5e8058d16798cbfba5df20efa63f4143f5cd24e2eeb16",
+      "test/ids.npy": "ff023ca8bd81b1ccb31155d3747069869cb1e1c4c454366a5122360d985d9630"
+    },
+    "predictions_sha256": "173f2bb662a8b0a3528009ad39e08bcf2bbba0f28a3dc980daa3672c817b263f"
+  }
+}
