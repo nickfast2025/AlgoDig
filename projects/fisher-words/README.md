@@ -17,6 +17,26 @@ fisher-words demo
 
 演示临时生成上扫和下扫两类信号，写入 WAV、训练、保存、重新加载并评估，随后清理临时目录。它只验证程序能跑通。若系统找不到 `fisher-words` 命令，用 `python -m fisher_words demo`。
 
+## 还没录音？先让五个人教电脑听第六个人
+
+[FSDD](https://github.com/Jakobovski/free-spoken-digit-dataset/tree/26eb9aaf76e81b692f806f9140c2d2777410d7a1) 把所有英文数字录音放在同一个文件夹里。如果随机分文件，模型可能在训练时就听过测试者。下面按说话人划分，从完整的 3,000 条 WAV 开始，不用自己整理目录。
+
+在仓库根目录执行。Windows PowerShell 请将 `curl` 换成 `curl.exe`。也可以[手动下载指定版本](https://codeload.github.com/Jakobovski/free-spoken-digit-dataset/zip/26eb9aaf76e81b692f806f9140c2d2777410d7a1)，存为 `fsdd.zip`，从第二行开始。
+
+```bash
+curl -fL https://codeload.github.com/Jakobovski/free-spoken-digit-dataset/zip/26eb9aaf76e81b692f806f9140c2d2777410d7a1 -o fsdd.zip
+python projects/fisher-words/fsdd_split.py fsdd.zip samples/fsdd --hold-out jackson
+fisher-words fit fsdd.npz samples/fsdd/train
+fisher-words predict fsdd.npz samples/fsdd/test/7/jackson_32.wav
+fisher-words evaluate fsdd.npz samples/fsdd/test
+```
+
+**本地实测**　5 位说话人的 2,500 条录音用于训练，留出 jackson 的 500 条。示例 WAV 两版均输出 7。整词版错 37 条，分段版错 35 条。具体看，6 条改对，4 条改错。这里只展示一个留出人，不代表其他人、语言或设备的效果。与论文的 MSWC 任务分开报告。
+
+转换程序只用 Python 标准库。它检查文件名和音频内容，创建 `train/0/` 到 `train/9/` 以及对应的 `test/`，在 `split.json` 里记录划分。原 ZIP 不变，已有目录和模型不会被覆盖。更换留出人时请另起目录和模型名。数据按原始 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 条款使用，仓库不附录音。
+
+**English quick start.** Install the tool above and run the five commands from the repository root. The [standalone exporter](fsdd_split.py) works without scientific Python packages. It converts the pinned FSDD ZIP into per-digit training and test folders without changing the source. The example holds out one speaker, not the standard index split. Use a new directory and model filename for each fold.
+
 ## 换成自己的声音
 
 准备至少两个词，每段 WAV 只说一个词。比如做一个「开灯 / 关灯」识别器。文件夹名就是标签，可以用中文。每类至少两条，训练集至少六条不同录音。实际使用时尽量多录几个人和几种环境。请让测试者与训练者分开，保留一组始终不参与调参的测试录音。

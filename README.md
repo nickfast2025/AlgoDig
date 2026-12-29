@@ -47,6 +47,8 @@ fisher-words demo
 
 **[用自己的录音训练 →](projects/fisher-words/)**　｜　**[打开 Python 实现 →](projects/fisher-words/fisher_words.py)**
 
+**手上没有录音？** 试试[让五个人教电脑听第六个人](projects/fisher-words/README.md#还没录音先让五个人教电脑听第六个人)。用公开英语数字录音，在 CPU 上完成按说话人分组、训练、预测和评估。可以直接拿来上一次机器学习实验课。
+
 ### 想核对数字？
 
 ```bash
@@ -67,11 +69,11 @@ python digs/001-fisher/replication/stats/check_scores.py
 
 | 线索 | 准备怎么验 |
 | --- | --- |
-| 语音 · 三个窗真的有用吗？ | 保持向量同样长，把连续窗口换成随机分组，分清顺序和容量。 |
+| [语音 · 洗牌会怎样？](https://github.com/nickfast2025/AlgoDig/issues/1) | [六人数字实验](sandbox/fsdd-shuffle/)中，两种洗牌给出了不同答案。欢迎换一套录音检验。 |
 | 图像 · 衣服挪两格，HOG 还认得吗？ | 比较原版、位置容错版和小型 CNN，给三方相同的平移样本。 |
 | 搜索 · 老检索器能不能读懂词组？ | 给 BM25 加相邻词信息，在同一语料上与原版和向量检索比较。 |
 
-以上是待检验的问题。欢迎在 [Issues](https://github.com/nickfast2025/AlgoDig/issues/new/choose) 里推荐一个被遗忘的算法，或贴出一次没能复现的结果。[参与指南](CONTRIBUTING.md)
+欢迎在 [Issues](https://github.com/nickfast2025/AlgoDig/issues/new/choose) 里推荐一个被遗忘的算法，或贴出一次没能复现的结果。[参与指南](CONTRIBUTING.md)
 
 ---
 

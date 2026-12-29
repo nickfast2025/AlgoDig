@@ -23,6 +23,8 @@ fisher-words evaluate model.npz samples/test
 
 The model reports whole-word and regional predictions side by side. Only load trusted files. Exact matches of training features are rejected in evaluation. You still need to check speaker separation and near duplicates.
 
+No recordings yet? Run the [five-command example with real speech](projects/fisher-words/README.md#还没录音先让五个人教电脑听第六个人). The [standard-library converter](projects/fisher-words/fsdd_split.py) organizes FSDD into per-digit folders, keeping one speaker out for testing and leaving the original ZIP untouched.
+
 ### Evidence
 
 nickfast2025, [Temporal Pooling for Fisher Vectors and Bidirectional GRUs in 15 Spoken-Word Tasks](digs/001-fisher/paper.pdf), unreviewed research manuscript. We trained separate ten-way classifiers in each language. Adding three overlapping regions reduced Fisher errors from 4,919 to 4,376 over 25,554 test clips. The original Fisher model started below the whole-word BiGRU three-seed mean and crossed above it in 11 tasks. Six crossed for every seed.
