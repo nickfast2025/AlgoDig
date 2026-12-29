@@ -1,3 +1,5 @@
+[算法考古局](../../README.md)　›　[项目 001 · Fisher Words](../../README.md#fisher-words)　›　第 02 铲
+
 # 第二铲 · What does a frame shuffle actually remove?
 
 [算法考古局 #1](https://github.com/nickfast2025/AlgoDig/issues/1) · [Fisher Words](../../projects/fisher-words/) · [每折错误数](digest.csv) · [文件名排序复查](path.csv) · [第三铲 · 训练时加白噪声](../fsdd-noise/)

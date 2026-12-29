@@ -1,6 +1,8 @@
+[算法考古局](../../README.md)　›　[项目 001 · Fisher Words](../../README.md#fisher-words)　›　第 03 铲
+
 # 第三铲 · 训练时加白噪声，嘈杂时能少错多少？
 
-[算法考古局](../../README.md) · [第二铲 · 洗牌](../fsdd-shuffle/) · [实验计划](PLAN.md) · [复现命令](REPRODUCE.md) · [逐人错误数](counts.csv) · [两模型逐组对错](counts.paired.csv)
+[第二铲 · 洗牌](../fsdd-shuffle/) · [实验计划](PLAN.md) · [复现命令](REPRODUCE.md) · [逐人错误数](counts.csv) · [两模型逐组对错](counts.paired.csv)
 
 **同一批英语数字录音，加入 15 dB 白噪声测试，分段 Fisher 得到 86.96%，双向 GRU 得到 86.97%。** 两者都接受了相同的加噪训练。把测试噪声加大到 5 dB，双向 GRU 领先 3.66 个百分点。这里的分贝表示信噪比，越低越难听清。
 

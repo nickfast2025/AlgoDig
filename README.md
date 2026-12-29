@@ -6,17 +6,23 @@
 
 我们是 **算法考古局 · AlgoDig**。每次从旧论文里挖出一个算法，找出它丢掉了什么，改一个地方，再请今天的对手来比一场。挖到宝就开源，挖到坑就标出来。
 
-**[下载 Windows 数字识别器](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Fisher-Windows-x64.zip)**　·　[下载交互图鉴](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Treasures.html)　·　[版本记录](CHANGELOG.md)　·　[English](README.en.md)
+**[下载 Windows 数字识别器](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Fisher-Windows-x64.zip)**　·　[下载 Fisher Words 图鉴](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-001-Fisher-Words.html)　·　[版本记录](CHANGELOG.md)　·　[English](README.en.md)
 
 ## 算法考古局 · 宝藏图鉴
 
-**Fisher Words　｜　已入藏 7 件 · 待挖 3 处**
+**1 个正式项目，7 项进展。** 七件藏品都属于 [**项目 001 · Fisher Words**](#fisher-words)。我们从改进单词识别开始，一路把它做成了离线数字识别器。
 
-[![七件实物标记已经完成的七次研究，三个虚线展位留给尚待验证的方向](docs/collection.svg)](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Treasures.html)
+[![项目 001 Fisher Words 的七项进展与一项待验证的现场录音实验。右侧为两个独立候选项目 HOG 和 BM25](docs/collection.svg)](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-001-Fisher-Words.html)
 
-实物标记已有证据的发现，虚线标记待验证的方向。点击下表中的藏品编号看实验记录。下载[交互图鉴](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Treasures.html)后，直接用浏览器打开即可逐件查看。
+左侧虚线是 Fisher Words 的后续实验。右侧虚线是两个独立的候选项目，[HOG 图像识别](https://github.com/nickfast2025/AlgoDig/issues/2)和 [BM25 文本检索](https://github.com/nickfast2025/AlgoDig/issues/3)。[Sigmoid 查表](sandbox/)单列为独立试掘。
 
-| 藏品 | 这一铲发现了什么 | 还要注意什么 |
+<a id="fisher-words"></a>
+
+## 项目 001 · Fisher Words ｜ 孤立词识别
+
+**第 01–07 铲** 包括一篇研究报告和六次追踪。点下表中的藏品名称查看实验。实物标记做过的研究，其中也有未通过主测试的结果。
+
+| Fisher Words 进展 | 这一铲发现了什么 | 还要注意什么 |
 | --- | --- | --- |
 | [**01 玉璧 · 三个时间窗**](digs/001-fisher/) | 15 个单词分类任务全部少错，25,554 条录音里净少错 **543 条**。 | 11 项从落后变为领先常规双向 GRU 的三次均值。给 GRU 同样的窗口后，剩 8 项。 |
 | [**02 竹简 · 打乱顺序**](sandbox/fsdd-shuffle/) | 维度相同，连续分段比每条录音独立洗牌高 **1.23 个百分点**。 | 换一种训练记录顺序，差距缩到 0.73 个百分点。 |
@@ -30,7 +36,7 @@
 
 **现在就试**　完整解压 [Windows x64 压缩包](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Fisher-Windows-x64.zip)，保留 `models` 文件夹，双击 `FisherWords.exe` 选择一条只说了一个英语数字的 WAV。无需安装 Python。程序未签名，会把其他声音也分到 0–9 中的一类。[校验值与适用范围](CHANGELOG.md)
 
-## 001　Fisher Words ｜ 一个词，听三遍？
+### 第一铲的故事 ｜ 一个词，听三遍？
 
 中文测试里有 530 条录音。老算法听错了 **53** 条，双向 GRU 训练三次，分别听错 **37、37、38** 条。给老算法加三个时间窗，错了 **34** 条。
 
@@ -87,19 +93,22 @@ python projects/fisher-cpp/summary.py
 
 **学术基础**　nickfast2025，[Temporal Pooling for Fisher Vectors and Bidirectional GRUs in 15 Spoken-Word Tasks](digs/001-fisher/paper.pdf)。作者研究报告，尚未经过同行评审或独立复现。实验使用 [MLCommons MSWC](https://mlcommons.org/datasets/multilingual-spoken-words/) 构建的 15 个独立任务，各自训练，不能外推到连续听写或大模型。
 
-## 试掘区 ｜ 一次差点宣布的胜利
+### Fisher Words 后续实验 · 待验证
+
+[咖啡馆现场录音](CONTRIBUTING.md#接着做一次追踪)　第四铲把背景声混入了已有录音。下一步请新说话人在安静处和真实咖啡馆分别读词，看看加噪训练在现场能否减少错误。
+
+## 独立试掘 · Sigmoid 查表
 
 给 Sigmoid 查表法重新安排 16 段的位置，最大误差小了约 74%。先别急着庆祝，**横坐标的内存算了吗？**
 
 [自己跑 65,536 个输入，看结论怎么翻转 →](sandbox/)
 
-## 虚线展位 · 下一铲，谁来挖？
+## 候选项目 · 等人开挖
 
-| 待验证的方向 | 怎样才算发现了新东西？ |
+| 独立候选项目 | 怎样才算发现了新东西？ |
 | --- | --- |
-| [咖啡馆现场录音](CONTRIBUTING.md#接着做一次追踪) | 请新说话人在安静处和真实咖啡馆分别读词，分开报告现场录音与后期混音。 |
-| [图像 · HOG](CONTRIBUTING.md#其他可以接手的问题) | 衣服挪两格，HOG 还认得吗？给位置容错版、原版与小型 CNN 相同的平移样本。 |
-| [搜索 · BM25](CONTRIBUTING.md#其他可以接手的问题) | 给 BM25 加词距信息，在同一语料和候选范围内与原版及向量检索比较。 |
+| [HOG · 图像识别](https://github.com/nickfast2025/AlgoDig/issues/2) | 衣服挪两格，HOG 还认得吗？给位置容错版、原版与小型 CNN 相同的平移样本。 |
+| [BM25 · 文本检索](https://github.com/nickfast2025/AlgoDig/issues/3) | 给 BM25 加入词序和词距信息，在同一语料和候选范围内与原版及向量检索比较。 |
 
 欢迎在 [Issues](https://github.com/nickfast2025/AlgoDig/issues/new/choose) 里推荐一个被遗忘的算法，或贴出一次没能复现的结果。[参与指南](CONTRIBUTING.md)
 

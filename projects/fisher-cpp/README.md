@@ -1,6 +1,8 @@
+[算法考古局](../../README.md)　›　[项目 001 · Fisher Words](../../README.md#fisher-words)　›　第 07 铲
+
 # 第七铲 · 把识别器装进不到 1 MB
 
-[算法考古局](../../README.md) · [第六铲的 Python 版](../../sandbox/cpu-cost/) · [编译与复现](REPRODUCE.md) · [逐轮计时](times.json) · [逐条件核对](parity.csv)
+[第六铲的 Python 版](../../sandbox/cpu-cost/) · [编译与复现](REPRODUCE.md) · [逐轮计时](times.json) · [逐条件核对](parity.csv)
 
 **同一对 Fisher 模型，在这台笔记本上识别一条英语数字录音的中位耗时从 1.12 毫秒降到 0.33 毫秒。** C++17 版把读取 WAV、重采样、选择模型、提取特征和分类都放进了本地程序。Windows x64 实测可执行文件 633,344 字节，两份模型合计 331,296 字节，运行所需的三个文件共 **964,640 字节**。
 

@@ -1,6 +1,8 @@
+[算法考古局](../../README.md)　›　[项目 001 · Fisher Words](../../README.md#fisher-words)　›　第 06 铲
+
 # 第六铲 · 老算法跑得更快，文件也更小吗？
 
-[算法考古局](../../README.md) · [第五铲 · 自动切换](../adaptive-noise/) · [计时计划](PLAN.md) · [复现命令](REPRODUCE.md) · [原始计时](times.json)
+[第五铲 · 自动切换](../adaptive-noise/) · [计时计划](PLAN.md) · [复现命令](REPRODUCE.md) · [原始计时](times.json)
 
 **在这台笔记本上，模型常驻后，精简 Fisher 识别一个英语数字的中位耗时是 1.07 毫秒，双向 GRU 是 1.81 毫秒。** 前者每条用时少约 41%，实测进程峰值工作集低约 55%。存储占用则是 GRU 占优。
 

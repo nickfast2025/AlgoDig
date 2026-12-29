@@ -1,10 +1,12 @@
 # AlgoDig · Old algorithms, new jobs
 
-[中文](README.md) · [Windows x64 digit recognizer](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Fisher-Windows-x64.zip) · [Interactive collection in Chinese](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Treasures.html) · [Install Fisher Words](projects/fisher-words/) · [Paper](digs/001-fisher/paper.pdf) · [Reproduction](digs/001-fisher/replication/README.md)
+[中文](README.md) · [Windows x64 digit recognizer](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Fisher-Windows-x64.zip) · [Interactive collection in Chinese](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-001-Fisher-Words.html) · [Install Fisher Words](projects/fisher-words/) · [Paper](digs/001-fisher/paper.pdf) · [Reproduction](digs/001-fisher/replication/README.md)
 
 What information did a classic algorithm discard? Restore one piece, give a capable baseline the same advantage and report where the idea breaks. Each dig pairs a research question with a tool you can use.
 
-## Dig 001 · Fisher Words
+## Project 001 · Fisher Words
+
+All seven finds in the [illustrated collection](docs/collection.svg) belong to this one speech project. They trace the original study and six follow-ups through to an offline Windows digit recognizer.
 
 Classify isolated WAVs on CPU, with no neural network or pretrained weights. In a Python 3.11 environment, from the repository root:
 
@@ -38,7 +40,7 @@ The regional gap was +0.13 percentage points (exploratory 95% speaker-ID interva
 
 Run `python digs/001-fisher/replication/stats/check_scores.py` to audit archived totals using only Python. We also refit both Fisher models from cached cepstra with the new tool. All 25,554 predictions per model matched the research implementation locally. This is a consistency check, not independent replication.
 
-### Seven finds · the paper and six follow-ups
+### Fisher Words · seven finds
 
 The first two follow-ups use the same 3,000 FSDD spoken digits from six speakers, holding out one speaker at a time. Later studies train on FSDD and evaluate other corpora mixed with recorded backgrounds. All are separate from the paper's 15 tasks. The default Fisher Words training command is unchanged.
 
@@ -54,12 +56,16 @@ The first two follow-ups use the same 3,000 FSDD spoken digits from six speakers
 
 Check the stored counts without training via `python sandbox/fsdd-shuffle/summary.py` and `python sandbox/fsdd-noise/summary.py`. [Reproduce the noise study from audio](sandbox/fsdd-noise/REPRODUCE.md). Can this training recipe help new speakers in a real café? [Propose a follow-up](https://github.com/nickfast2025/AlgoDig/issues/new?template=follow-up.md).
 
-### Open directions
+### Fisher Words follow-up
 
-The dashed spaces in the [collection](docs/collection.svg) mark proposed work on real café recordings, spatial tolerance for HOG, and term proximity for BM25. Only completed studies are numbered.
+The dashed café card belongs to Fisher Words. We plan to test speech recorded on site and compare it with the earlier mixtures.
+
+## Candidate projects
+
+[HOG for image recognition](https://github.com/nickfast2025/AlgoDig/issues/2) and [BM25 for text retrieval](https://github.com/nickfast2025/AlgoDig/issues/3) are separate proposals. The [sigmoid lookup experiment](sandbox/) is an independent sandbox study.
 
 ## Join in
 
-[Suggest a dig](https://github.com/nickfast2025/AlgoDig/issues/new/choose) with a reference, one proposed change, a fair comparator and a result that would change your mind. English and Chinese are welcome. Our [sigmoid sandbox](sandbox/sigmoid.py) shows why equal segment counts need not mean equal storage.
+[Suggest a dig](https://github.com/nickfast2025/AlgoDig/issues/new/choose) with a reference, one proposed change, a fair comparator and a result that would change your mind. English and Chinese are welcome.
 
 Inspired by Jiayi Weng's [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/). OpenAI Codex assisted with research and development. [MIT for original software](LICENSE) · [Credits and scope](NOTICE.md)

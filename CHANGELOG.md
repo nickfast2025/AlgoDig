@@ -2,11 +2,11 @@
 
 ## [v0.2.0](https://github.com/nickfast2025/AlgoDig/releases/tag/v0.2.0)　Fisher Words 离线识别器
 
-从第一份研究报告到一款能双击运行的工具，共七铲。每件藏品都有实验记录。实物表示已经做过对照，虚线保留给还在等待验证的想法。藏品的材质不表示成绩排名。
+**项目 001 · Fisher Words** 从第一份研究报告到一款能双击运行的工具，共七铲。图鉴中，咖啡馆现场录音是本项目的后续方向，HOG 和 BM25 属于另列的候选项目。每件藏品都有实验记录。实物表示已经做过对照，虚线保留给还在等待验证的想法。藏品的材质不表示成绩排名。
 
-[下载 Windows x64 数字识别器](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Fisher-Windows-x64.zip) · [下载单文件交互图鉴](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Treasures.html) · [回到首页](README.md)
+[下载 Windows x64 数字识别器](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Fisher-Windows-x64.zip) · [下载项目 001 交互图鉴](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-001-Fisher-Words.html) · [回到首页](README.md)
 
-| 入藏编号 | 对应工作 | 证据 |
+| Fisher Words 进展 | 对应工作 | 证据 |
 | --- | --- | --- |
 | [01 玉璧](digs/001-fisher/) | 给整词加三个时间窗 | 15 项单词分类测试净少错 543 条，研究最初发表于 v0.1.0。 |
 | [02 竹简](sandbox/fsdd-shuffle/) | 时间顺序对照 | 逐条洗牌后表现下降，换训练顺序后差距缩小。 |

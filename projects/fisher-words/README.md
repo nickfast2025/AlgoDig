@@ -1,10 +1,12 @@
+[算法考古局](../../README.md)　›　[项目 001 · Fisher Words](../../README.md#fisher-words)　›　Python 训练工具
+
 # Fisher Words · 把你的录音变成一个识词器
 
 **给它几组已切好的单词，训练一次，得到两个判断。** 一个只看整词，一个还分别看前、中、后三段。拿一条新录音试试，它们会选同一个词吗？
 
 A small CPU toolkit for training two isolated-word classifiers on your own WAV files. It fits a shared Gaussian mixture and two ridge classifiers. No PyTorch, pretrained weights, microphone access or audio upload required. The demo uses synthetic signals.
 
-[算法考古局](../../README.md) · [研究报告 PDF](../../digs/001-fisher/paper.pdf) · [复现实验](../../digs/001-fisher/replication/README.md) · [MIT](LICENSE)
+[研究报告 PDF](../../digs/001-fisher/paper.pdf) · [复现实验](../../digs/001-fisher/replication/README.md) · [MIT](LICENSE)
 
 ## 先跑通
 
