@@ -25,6 +25,11 @@ jobs:
           python sandbox/hd-scenes/summary.py
           python sandbox/adaptive-noise/summary.py
           python sandbox/cpu-cost/summary.py
+      - name: Audit native Fisher results and compile the C++17 CLI
+        run: |
+          python projects/fisher-cpp/summary.py
+          g++ -std=c++17 -O3 -ffp-contract=off projects/fisher-cpp/main.cpp -o "$RUNNER_TEMP/FisherWords"
+          "$RUNNER_TEMP/FisherWords" --help
       - name: Verify the tool and synthetic demo
         run: |
           python -m pip install ./projects/fisher-words

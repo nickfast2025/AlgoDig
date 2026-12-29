@@ -42,6 +42,7 @@ python sandbox/fsdd-noise/summary.py
 python sandbox/hd-scenes/summary.py
 python sandbox/adaptive-noise/summary.py
 python sandbox/cpu-cost/summary.py
+python projects/fisher-cpp/summary.py
 python sandbox/sigmoid.py
 python -m pip install ./projects/fisher-words
 python -m unittest discover -s projects/fisher-words -v

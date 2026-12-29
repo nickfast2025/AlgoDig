@@ -6,7 +6,7 @@
 
 我们是 **算法考古局 · AlgoDig**。每次从旧论文里挖出一个算法，找出它丢掉了什么，改一个地方，再请今天的对手来比一场。挖到宝就开源，挖到坑就标出来。
 
-[第一件工具](projects/fisher-words/) · [论文 PDF](digs/001-fisher/paper.pdf) · [第六铲 · CPU 实测](sandbox/cpu-cost/) · [下一铲挖什么](CONTRIBUTING.md) · [English](README.en.md)
+[第一件工具](projects/fisher-words/) · [论文 PDF](digs/001-fisher/paper.pdf) · [第七铲 · C++ 识别器](projects/fisher-cpp/) · [下一铲挖什么](CONTRIBUTING.md) · [English](README.en.md)
 
 ## 001　Fisher Words ｜ 一个词，听三遍？
 
@@ -36,7 +36,7 @@
 
 ### 论文之后，Fisher 又挖出了什么？
 
-**第六铲，老算法跑得快，文件也更小吗？** 在同一台 Windows 笔记本上，模型常驻后，精简 Fisher 识别一个英语数字的中位耗时是 1.07 毫秒，双向 GRU 是 1.81 毫秒。模型文件却是 GRU 更小。[查看实测和试用程序](sandbox/cpu-cost/)
+**第七铲，程序加两份模型，能塞进 1 MB 吗？** Windows x64 实测共 964,640 字节。用同一对权重，识别单个英语数字的常驻中位耗时从 Python 版的 1.12 毫秒降到 C++ 版的 0.33 毫秒。[看源码、测速与准确率](projects/fisher-cpp/)
 
 | 研究记录 | 想弄清什么 | 我们看到了什么 |
 | --- | --- | --- |
@@ -46,6 +46,7 @@
 | [追踪 03 · 咖啡馆和路口](sandbox/hd-scenes/) | 换一套语音，混入实录背景声，收益还在吗？ | 15 dB 主测试未通过。5 dB 压力测试中，咖啡馆和路口分别提高 5.77 和 3.35 个百分点。 |
 | [追踪 04 · 自动选择模型](sandbox/adaptive-noise/) | 只听当前录音，能兼顾安静和嘈杂场景吗？ | AudioMNIST 五项等权平均 84.63%，超过两种固定方案。海德堡平均 83.22%，固定加噪版 83.23%。 |
 | [追踪 05 · CPU 部署](sandbox/cpu-cost/) | 两个模型都要存，会不会太大？ | Fisher 精简后两份文件合计约 622 KB，末层单精度版约 312 KB，双向 GRU 约 174 KB。 |
+| [追踪 06 · C++ 识别器](projects/fisher-cpp/) | 移植后会多认错吗？ | 10,589 条英语数字各回放五个版本，模型选择和数字判断均与 Python Fisher 一致。两版也会一起认错。 |
 
 前两次追踪使用同一批 FSDD 录音，6 人轮流留出 1 人测试。后续用 FSDD 训练，在其他英语数字语料上测试，实录背景声在后期混入。原论文的 15 个任务单独统计。`fisher-words fit` 仍按原方法训练。
 
@@ -75,9 +76,10 @@ python sandbox/fsdd-noise/summary.py
 python sandbox/hd-scenes/summary.py
 python sandbox/adaptive-noise/summary.py
 python sandbox/cpu-cost/summary.py
+python projects/fisher-cpp/summary.py
 ```
 
-以上命令仅用 Python 标准库，依次从归档数据核对论文和五次追踪的统计。想从原始录音开始，请读[论文重跑指南](digs/001-fisher/replication/README.md)或各追踪记录中的复现说明。下载仓库后也可以离线打开 [docs/index.html](docs/index.html)，切换对手，看看是哪几种语言改变了排名。
+以上命令仅用 Python 标准库，依次从归档数据核对论文和六次追踪的统计。想从原始录音开始，请读[论文重跑指南](digs/001-fisher/replication/README.md)或各追踪记录中的复现说明。下载仓库后也可以离线打开 [docs/index.html](docs/index.html)，切换对手，看看是哪几种语言改变了排名。
 
 **学术基础**　nickfast2025，[Temporal Pooling for Fisher Vectors and Bidirectional GRUs in 15 Spoken-Word Tasks](digs/001-fisher/paper.pdf)。作者研究报告，尚未经过同行评审或独立复现。实验使用 [MLCommons MSWC](https://mlcommons.org/datasets/multilingual-spoken-words/) 构建的 15 个独立任务，各自训练，不能外推到连续听写或大模型。
 

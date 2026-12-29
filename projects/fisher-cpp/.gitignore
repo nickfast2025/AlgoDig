@@ -1,0 +1,5 @@
+*.exe
+*.fw
+*.obj
+*.o
+models/

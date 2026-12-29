@@ -1,0 +1,11 @@
+corpus,condition,clips,route_mismatch,digit_mismatch,either_mismatch
+hd,original,5090,0,0,0
+hd,cafe15,5090,0,0,0
+hd,traffic15,5090,0,0,0
+hd,cafe5,5090,0,0,0
+hd,traffic5,5090,0,0,0
+am,original,5499,0,0,0
+am,cafe15,5499,0,0,0
+am,traffic15,5499,0,0,0
+am,cafe5,5499,0,0,0
+am,traffic5,5499,0,0,0
