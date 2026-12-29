@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>算法考古局 · 宝藏图鉴｜Fisher Words</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f5f0df;--ink:#1e3735;--sea:#11645c;--muted:#56645b;--line:#d0c9b4;--gold:#a65a21}
+body{margin:0;color:var(--ink);font:16px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:radial-gradient(#9879531c .8px,transparent 1px) 0 0/14px 14px,var(--paper)}
+main{max-width:1140px;margin:auto;padding:0 36px 28px}
+header,footer,.row,.strip,.hero{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:16px 0;border-bottom:1px solid #bfb69d}
+header b{display:flex;align-items:center;gap:11px;letter-spacing:.1em}
+header a,footer a,.link{color:var(--sea);font-weight:bold;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+button,a{touch-action:manipulation}
+button{color:inherit;cursor:pointer;font:inherit;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #c46828;outline-offset:3px}
+.hero{padding:19px 0 24px;position:relative}
+.small,.tag,.count{font:600 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.1em}
+.tag{color:var(--gold);letter-spacing:.17em}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;margin:0;font-weight:900;letter-spacing:.04em}
+h1{font-size:clamp(38px,5.3vw,60px);line-height:1.22;margin:7px 0}
+p{margin:0}
+.hero p{font-size:15px;color:var(--muted)}
+.scene{width:39%;max-height:165px}
+.layout{display:grid;grid-template-columns:minmax(248px,31%) 1fr;gap:22px;align-items:start}
+nav{border-top:2px solid var(--ink)}
+.strip{padding:11px 9px;color:var(--muted);font-size:13px}
+.count{color:var(--gold)}
+#catalog{display:grid;gap:5px}
+.specimen{display:flex;align-items:center;text-align:left;padding:10px 13px;gap:13px;border-bottom:1px solid var(--line);border-radius:5px}
+.specimen:hover{background:#e9e2ca}
+.specimen[aria-selected=true]{background:var(--ink);color:#fff9e8;border-color:transparent;box-shadow:0 3px 0 #162d2b1a}
+.specimen[aria-selected=true] small{color:#e5c482}
+.specimen[aria-selected=true] .arrow{opacity:1}
+.specimen span{line-height:1.4}
+.specimen small{display:block;font:600 11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.07em;color:var(--muted)}
+.specimen b{font-size:16px}
+.stone{width:41px;height:41px;flex-shrink:0}
+.arrow{margin-left:auto;opacity:.4;font-size:22px}
+.future{margin-top:31px}
+.future h2{font-size:21px;margin-bottom:10px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.slots section{padding:13px 15px;border:1.5px dashed #82785e;border-radius:6px;display:flex;align-items:center;gap:15px;color:var(--muted)}
+.slots svg{width:38px;height:42px;flex-shrink:0;stroke:#85775a;fill:none;stroke-width:1.8;stroke-dasharray:3 3;stroke-linejoin:round;stroke-linecap:round}
+.slots b{color:#344a44;font-size:15px}
+.slots p{font-size:13px}
+#future-note{margin-top:11px;color:var(--muted);font-size:14px}
+article{background:#fffdf4;border:1px solid #c9c1a7;border-radius:10px;box-shadow:0 4px 0 #e9e2cb,0 5px 0 var(--line),0 16px 35px #44240908;padding:24px 29px 22px;min-width:0}
+.row{font-size:13px}
+h2{font-size:clamp(24px,2.35vw,31px);line-height:1.38;margin:12px 0 16px;letter-spacing:.01em}
+.stats{display:grid;grid-template-columns:1fr 1fr;background:#e8efe3;padding:15px 0;border-radius:6px}
+.stat{padding:0 19px}
+.stat+.stat{border-left:1px solid #bdcbbd}
+.stat b{display:block;color:var(--sea);font:700 clamp(24px,3.2vw,37px)/1.2 Georgia,serif;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:#39534b}
+dl{display:grid;grid-template-columns:3em auto;gap:10px 14px;font-size:15px;margin:19px 0}
+dt{font-weight:bold;color:var(--sea)}
+dt.limit{color:#994718}
+dd{margin:0}
+.terminal{background:var(--ink);color:#eef3df;display:flex;gap:12px;align-items:center;border-radius:6px;padding:11px 15px}
+code{font:13px/1.65 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+#copy{white-space:nowrap;color:#f6cf7d;margin-left:auto;font-size:13px}
+.note{display:block;color:var(--muted);font-size:12px;margin:5px 0 15px}
+.bottom{border-top:1px dashed var(--line);padding-top:15px}
+.bottom button{font-size:14px;font-weight:bold;color:var(--sea);text-align:left}
+.download{display:block;text-decoration:none;background:#f1c46a;color:#44351a;padding:8px 12px;border-radius:5px;font-size:14px;font-weight:bold;text-align:center}
+.download:hover{background:#ffda8d}
+footer{border-top:1px solid var(--line);margin-top:29px;padding-top:14px;color:var(--muted);font-size:12px}
+@media(max-width:790px){
+ main{padding:0 18px 20px}.layout{display:block}.hero{padding:20px 0}.hero p{max-width:24em;font-size:13px}
+ .scene{width:37%}#catalog{grid-template-columns:repeat(7,1fr);gap:4px}
+ .specimen{display:grid;justify-items:center;align-content:center;gap:4px;padding:7px 0;border:1px solid var(--line)}
+ .stone{width:min(8vw,36px);height:auto}.specimen b,.arrow{display:none}.specimen small{font-size:10px;letter-spacing:0}
+ nav{margin-bottom:12px}article{padding:19px}.bottom{flex-wrap:wrap}.strip{padding:6px 0}.slots{grid-template-columns:1fr}.slots section{padding:8px 13px}
+ header{font-size:13px}.tag{font-size:11px}.hero .tag{letter-spacing:.08em}
+ footer{display:block}footer a{display:inline-block;margin-top:6px}
+}
+@media(max-width:500px){
+ .hero{display:block}.scene{position:absolute;width:42%;right:0;top:15px}.hero p{margin-top:18px}
+ .small{font-size:10px}header b{gap:5px}header{gap:4px}
+ article{padding:16px 14px}dl{font-size:14px;grid-template-columns:2.1em auto;gap:10px}
+ .stat{padding:0 10px}.stat span{display:block;font-size:12px;margin-top:5px}
+ .row{gap:7px}.terminal{padding:10px}.download{width:100%}.bottom button{padding-bottom:6px}
+}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs id="artifacts">
+ <linearGradient id="jade" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#d7f1b1"/><stop offset=".42" stop-color="#5fc299"/><stop offset="1" stop-color="#146454"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fff2aa"/><stop offset=".45" stop-color="#f6c14d"/><stop offset="1" stop-color="#be7016"/></linearGradient>
+ <linearGradient id="silk"><stop stop-color="#bb7732"/><stop offset=".45" stop-color="#ffe3a3"/><stop offset="1" stop-color="#c58a49"/></linearGradient>
+ <linearGradient id="bronze"><stop stop-color="#835333"/><stop offset=".25" stop-color="#d8ac67"/><stop offset=".62" stop-color="#90a376"/><stop offset="1" stop-color="#515e42"/></linearGradient>
+ <linearGradient id="glaze"><stop stop-color="#659ca8"/><stop offset=".35" stop-color="#e3f8f0"/><stop offset=".7" stop-color="#c2e1df"/><stop offset="1" stop-color="#689aac"/></linearGradient>
+ <g id="item1">
+  <path d="M22 4a19 19 0 1 1-.01 0M22 16a7 7 0 1 0 .01 0" fill="#195a46" stroke="#153b32"/>
+  <path d="M22 2a19 19 0 1 1-.01 0M22 14a7 7 0 1 0 .01 0" fill="url(#jade)" fill-rule="evenodd" stroke="#305c46"/>
+  <g stroke="#255d4a" fill="none"><circle cx="22" cy="21" r="16.5"/><circle cx="22" cy="21" r="10"/>
+   <path d="M13 14q-4 0-1-3t4 1M28 11q0-5 4-1t-1 4M31 28q4 0 1 3t-4-1M16 31q0 5-4 1t1-4"/>
+  </g>
+  <path d="M6 17Q9 6 20 5" fill="none" stroke="#effcd5" stroke-width="2" stroke-linecap="round"/>
+ </g>
+ <g id="item2" stroke="#6e4726" stroke-linejoin="round">
+  <g fill="url(#silk)" transform="rotate(-9 22 22)">
+   <rect x="5" y="5" width="7" height="34" rx="1.4"/><rect x="12" y="5" width="7" height="34" rx="1.4"/><rect x="19" y="5" width="7" height="34" rx="1.4"/><rect x="26" y="5" width="7" height="34" rx="1.4"/><rect x="33" y="5" width="6" height="34" rx="1.4"/>
+   <path d="M4 11H40M4 33H40" stroke="#7d4124" stroke-width="2"/>
+   <path d="M8 16v6m0 3v3m7-13v3m0 4v8m7-15v8m0 2v2m7-11v5m0 3v6m7-14v3m0 3v4" stroke-linecap="round"/>
+  </g>
+ </g>
+ <g id="item3" stroke="#4b4327" stroke-linejoin="round">
+  <circle cx="22" cy="7" r="4" fill="none" stroke="#a07836" stroke-width="3"/>
+  <circle cx="22" cy="37" r="4.6" fill="url(#gold)"/>
+  <path d="M5 33Q11 26 11 18Q11 8 22 8T33 18Q33 26 39 33Q22 41 5 33Z" fill="url(#bronze)" stroke-width="1.5"/>
+  <path d="M11 16Q22 21 33 16M10 25Q22 30 34 25M7 30Q22 36 37 30M15 21l3 3 3-3 3 3 3-3" fill="none"/>
+  <path d="M16 15q2-4 5-4M14 18l-1 5" fill="none" stroke="#ffdda1" stroke-width="2"/>
+ </g>
+ <g id="item4" stroke="#254663" stroke-width="1.3">
+  <path d="M30 15Q44 10 41 20Q39 28 30 28" fill="none" stroke="#86b1be" stroke-width="4"/>
+  <rect x="12" y="33" width="16" height="5" rx="2" fill="url(#glaze)"/>
+  <path d="M3 12Q5 35 20 35T37 12Z" fill="url(#glaze)"/>
+  <ellipse cx="20" cy="12" rx="17" ry="5.6" fill="#e8f5ef"/>
+  <ellipse cx="20" cy="13" rx="13" ry="3.2" fill="#9f6340" stroke="#724831"/>
+  <path fill="none" d="M5 17Q20 24 35 17M7 25Q12 19 15 25T23 25T32 25M10 30Q20 35 30 30"/>
+ </g>
+ <g id="item5" stroke="#654223">
+  <circle cx="22" cy="23" r="19.5" fill="#805427"/>
+  <circle cx="22" cy="21" r="19" fill="url(#gold)"/>
+  <circle cx="22" cy="21" r="15.2" fill="#fff0ce"/>
+  <circle cx="22" cy="21" r="12.5" fill="none" stroke-dasharray="1 3" stroke-width="2"/>
+  <path d="M22 7V35M8 21H36" stroke="#8b774e"/>
+  <path d="M28 8 26 23 18 19Z" fill="#c65834"/><path d="M16 34 26 23 18 19Z" fill="#287367"/>
+  <circle cx="22" cy="21" r="2.7" fill="#ffcf64"/>
+ </g>
+ <g id="item6" stroke="#774514" stroke-width="1.2" stroke-linejoin="round">
+  <path d="m2 29 4-11 19-8 13 5 4 14-21 10Z" fill="url(#gold)"/>
+  <path d="m2 29 4-11 15 6v15Z" fill="#dd8c21"/>
+  <path d="m6 18 19-8 13 5-17 9Z" fill="#ffed91"/>
+  <path d="m13 18 12-5 6 2-10 5Z" fill="#e4af42" stroke-width=".8"/>
+  <path d="M24 25 35 20M7 21 5 27" stroke="#fff2a7" stroke-width="2"/>
+  <path d="M9 3v10M4 8h10M34 30v10M29 35h10" stroke="#efae2d" stroke-width="1.8" stroke-linecap="round"/>
+ </g>
+ <g id="item7" stroke="#74430f" stroke-width="1.2" stroke-linejoin="round">
+  <path d="M2 11Q8 13 22 15Q36 13 42 11L35 31Q34 38 22 38T9 31Z" fill="url(#gold)"/>
+  <path d="M2 11Q5 7 14 12H30Q39 7 42 11Q37 25 22 25T2 11Z" fill="#ffeb87"/>
+  <path d="M6 14Q22 20 38 14Q35 22 22 22T6 14Z" fill="#b76b17"/>
+  <path d="M10 18Q12 6 22 6T34 18Q22 25 10 18Z" fill="url(#gold)"/>
+  <path d="M15 13Q18 9 22 9M12 28Q16 32 21 32" stroke="#fff6b9" stroke-linecap="round" stroke-width="2.3" fill="none"/>
+ </g>
+</defs>
+</svg>
+<main>
+<header>
+ <b><svg width="28" height="32" viewBox="0 0 32 36" fill="none" stroke="#1e3735" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(38 16 18)"><path d="M11 3H21Q21 10 16 10T11 3ZM16 10V21"/><path fill="#edb553" d="M8 20H24Q24 30 16 34Q8 30 8 20Z"/><path d="M16 21V27"/></g></svg>算法考古局 <span class="small">AlgoDig</span></b>
+ <a href="https://github.com/nickfast2025/AlgoDig/tree/v0.2.0" rel="noreferrer" target="_blank">版本仓库 ↗</a>
+</header>
+<section class="hero">
+ <div><div class="tag">FISHER WORDS ／ v0.2.0</div><h1>宝藏图鉴</h1>
+ <p>从三个时间窗，到装进 1 MB 的识别器。实物标记已有发现，虚线留给待验证的方向。</p></div>
+ <svg viewBox="0 0 380 174" class="scene" aria-label="随着每一铲的发现，宝箱里多一件藏品" role="img">
+  <g stroke="#c8bb93" fill="none" stroke-width="1.2"><path d="M2 140H378M18 149H354M43 158H106M282 158H335M69 166H125M301 166H267"/><path stroke-dasharray="4 5" d="M17 96Q29 64 62 71T111 46M280 74Q313 106 337 61T376 71"/></g>
+  <circle cx="191" cy="80" r="76" fill="#eac77a" opacity=".27"/>
+  <path fill="#d3aa6d" d="M23 139 47 117 73 111 91 96 131 128 285 104 318 113 334 127 365 139Z"/>
+  <path fill="#b07c50" d="m35 139 37-17 18 5 27-22 185 19 29 5 19 10Z"/>
+  <g fill="#c37c2e"><path id="spark" d="M57 30Q58 46 70 47Q58 48 57 61Q55 48 44 47Q55 46 57 30"/><use href="#spark" transform="translate(295 12) scale(.6)"/><use href="#spark" transform="translate(257 51) scale(.7)"/><use href="#spark" transform="translate(76 -3) scale(.5)"/></g>
+  <g stroke="#293e37" stroke-width="3" stroke-linejoin="round">
+   <path d="M110 89 97 43Q97 24 115 21L242 10Q260 9 263 26L275 72Z" fill="#946239"/>
+   <path d="M121 81 111 43Q111 34 123 33L240 23Q249 23 251 33L261 72Z" fill="#46392b"/>
+   <path fill="#f0c670" d="M99 54 265 40 268 52 103 66Z"/>
+   <path d="m159 17 4 14 33-3-4-13Z" fill="#efb94e"/>
+   <path fill="#51472e" d="m109 84 166-12 27 20-161 16Z"/>
+  </g>
+  <g id="gems"></g>
+  <g stroke="#293e37" stroke-width="3" stroke-linejoin="round">
+   <path d="M107 86 142 102 301 88 299 144 138 158 106 138Z" fill="#9c5a31"/>
+   <path fill="#c77f3b" d="m142 102-4 56 161-14 2-56Z"/>
+   <path stroke-width="1.4" d="m141 127 159-13M110 111l30 16"/>
+   <path fill="#efbc5d" d="m104 83 38 15 161-14v12l-162 15-37-15Zm2 45 33 17 161-14v13l-162 14-32-19Z"/>
+   <path fill="#f6cb71" d="m142 98 13-1-3 59-14 2Zm127-10 13-1-1 58-14 2Z"/>
+   <path d="m193 101 38-4v25l-18 11-20-9Z" fill="#ffda80"/>
+   <circle cx="212" cy="111" r="3" fill="#293e37"/><path d="m212 111v9"/>
+  </g>
+ </svg>
+</section>
+<div class="layout">
+ <nav aria-label="发现目录">
+  <div class="strip"><strong>发掘记录</strong><span class="count" id="number"></span></div>
+  <div id="catalog" role="tablist" aria-label="选择一铲"></div>
+ </nav>
+ <article id="detail" role="tabpanel" tabindex="0">
+  <div class="row"><span class="tag" id="stamp"></span><a id="source" class="link" target="_blank" rel="noreferrer">研究原文 ↗</a></div>
+  <h2 id="question"></h2>
+  <div class="stats">
+   <div class="stat"><b id="v1"></b><span id="l1"></span></div>
+   <div class="stat"><b id="v2"></b><span id="l2"></span></div>
+  </div>
+  <dl><dt>做法</dt><dd id="method"></dd><dt>发现</dt><dd id="finding"></dd><dt class="limit">局限</dt><dd id="limit"></dd></dl>
+  <div class="terminal"><code id="cmd"></code><button type="button" id="copy">复制命令</button></div>
+  <small class="note">在仓库根目录运行，使用 Python 标准库复算归档数字。</small>
+  <div class="row bottom"><button type="button" id="next"></button>
+  <a class="download" href="https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Fisher-Windows-x64.zip">下载 Windows x64 数字识别器 ↓</a></div>
+  <p id="future-note"></p>
+ </article>
+</div>
+<aside class="future">
+ <h2>待挖掘的方向</h2>
+ <div class="slots">
+  <section><svg aria-hidden="true" viewBox="0 0 44 44"><path d="M14 4Q22 14 30 4L43 13 36 23 31 20 31 40H13V20L8 23 1 13Z"/><path d="M17 21H27M23 17L27 21 23 25"/></svg><div><b>HOG · 图像平移</b><p>衣服挪两格，还认得出来吗？</p></div></section>
+  <section><svg aria-hidden="true" viewBox="0 0 44 44"><path d="M4 7H40V36H4ZM8 14H16M28 14H36M8 27H36M16 20H28"/></svg><div><b>BM25 · 词距</b><p>两个词挨得近，搜索能更准吗？</p></div></section>
+  <section><svg aria-hidden="true" viewBox="0 0 44 44"><path d="M3 16H33Q32 38 18 38T3 16ZM33 19Q43 15 41 23T31 29M13 11Q9 9 13 4M23 11Q19 9 23 4"/></svg><div><b>Fisher · 咖啡馆现场</b><p>人在现场说话，抗噪收益还在吗？</p></div></section>
+ </div>
+</aside>
+<footer><p>本页可离线查阅。打开来源和下载需要联网。各实验用到的录音有重叠，样本数不能相加。</p>
+ <a target="_blank" rel="noreferrer" href="https://github.com/nickfast2025/AlgoDig/blob/v0.2.0/CONTRIBUTING.md">参与发掘 ↗</a></footer>
+<noscript>请在浏览器里启用 JavaScript 以查看七项发现。</noscript>
+</main>
+<script>
+"use strict";
+const entries = [
+ {title:"三个时间窗",label:"语音分类",path:"digs/001-fisher",
+ q:"老算法记住开头、中段和结尾，能少错多少？",
+ stats:["543 条","25,554 条测试录音中净少错","15 / 15","分段后少错的语言任务"],
+ method:"保留整词 Fisher 统计，再为前、中、后三个重叠窗口分别计算统计量。每种语言单独训练一个十分类识别器。",
+ finding:"分段后改对 1,107 条，又改错 564 条。11 个任务从落后变成领先常规双向 GRU 三次训练的平均成绩。",
+ limit:"给 GRU 同样的窗口后，反超降到 8 个任务。分段也增加了特征维度，需把容量和位置分开检验。",
+ script:"replication/stats/check_scores.py"},
+ {title:"打乱顺序",label:"位置对照",path:"sandbox/fsdd-shuffle",
+ q:"把帧打乱，时间窗还管用吗？",
+ stats:["89.87%","保留原顺序","88.63%","每条录音单独洗牌"],
+ method:"用 FSDD 六人的 3,000 条英语数字轮流留出一人。固定维度和窗口，比较连续分段、全体共享一次洗牌和逐条洗牌。",
+ finding:"按音频摘要排序时，共享洗牌得 89.31%。它仍保留了跨录音一致的位置分组，逐条洗牌会打破这种对应。",
+ limit:"改成按文件名排序，连续分段对逐条洗牌的优势从 1.23 降至 0.73 个百分点。只测了六个人。"},
+ {title:"训练时加白噪声",label:"抗噪实验",path:"sandbox/fsdd-noise",
+ q:"给训练录音加点噪声，能听得更清吗？",
+ stats:["78.67%","原声配相同副本","86.96%","原声配带噪副本"],
+ method:"给每条训练语音各配一份副本，一组复制原声，一组加入白噪声。两组样本数相同，再用独立生成的白噪声测试。",
+ finding:"在 15 dB 信噪比下，分段 Fisher 提高 8.29 个百分点。同样加噪训练的双向 GRU 达到 86.97%。",
+ limit:"原声表现下降 0.23 个百分点。背景更响的 5 dB 白噪声下，GRU 领先 3.66 个百分点。"},
+ {title:"咖啡馆与路口",label:"主测试未通过",path:"sandbox/hd-scenes",
+ q:"换成咖啡馆和路口的实录背景，收益还在吗？",
+ stats:["+0.09 点","咖啡馆，15 dB","−1.05 点","路口，15 dB"],
+ method:"在 FSDD 上训练，把两个地点的实录背景混入海德堡的 5,090 条英语数字。比较加白噪声与等量复制原声两组。",
+ finding:"15 dB 主测试没有通过。信噪比降到 5 dB，咖啡馆与路口的准确率却分别提高 5.77 和 3.35 个百分点。",
+ limit:"每个地点只有一段背景声。后期混音无法重现人在嘈杂现场提高嗓音、改变发音等情况。"},
+ {title:"自动选择模型",label:"逐条判断",path:"sandbox/adaptive-noise",
+ q:"只听当前录音，能自己选对模型吗？",
+ stats:["84.63%","AudioMNIST 五种条件等权平均","83.22%","海德堡五种条件等权平均"],
+ method:"计算较轻声帧的能量和平均帧能量的比值。比值达到 0.10 就选加噪训练版，否则用原声版。每条只运行一个模型。",
+ finding:"AudioMNIST 的 5,499 条数字在原声及四种混音下，自动选择的平均成绩超过固定原声版的 82.61% 和固定加噪版的 83.93%。",
+ limit:"海德堡固定加噪版有 83.23%，自动切换未能领先。说话节奏、停顿和裁剪也会影响选择。"},
+ {title:"CPU 部署",label:"时间与空间",path:"sandbox/cpu-cost",
+ q:"跑得更快，模型文件也一定更小吗？",
+ stats:["1.07 ms","原精度精简版 Fisher 常驻单条中位耗时","1.81 ms","双向 GRU 常驻单条中位耗时"],
+ method:"在同一台 Windows 笔记本上固定逻辑处理器，逐条读入 1,000 个 WAV。去掉训练校验信息和整词输出权重，保留分段判断。",
+ finding:"精简 Fisher 两份权重共约 622 KB，末层改为单精度后约 312 KB。GRU 两份权重约 174 KB，存储占用更小。",
+ limit:"四轮测量包含文件读取、特征和分类。这里只比较具体 Python 与 PyTorch 程序，不能据此推算功耗。"},
+ {title:"C++ 离线识别器",label:"Windows x64",path:"projects/fisher-cpp",
+ q:"程序加两份模型，能装进 1 MB 吗？",
+ stats:["964,640 B","程序与两份模型合计","0.33 ms","常驻单条识别中位耗时"],
+ method:"用 C++17 完成 WAV 解码、模型选择和识别。固定同一对权重，在同一台笔记本上与 Python 版轮换测试六轮。",
+ finding:"常驻中位耗时从 1.12 毫秒降到 0.33 毫秒。10,589 条原录音各回放五个版本，共 52,945 次，模型选择和数字判断与归档的 Python 预测完全一致。",
+ limit:"两版也会一起认错。海德堡强咖啡馆混音下准确率为 72.20%。程序只识别单个英语数字，其他声音也可能被分到某个数字。",
+ next:"实地录音能否重现混音结果？"}
+];
+const $=id=>document.getElementById(id), digits=i=>String(i+1).padStart(2,"0");
+const names=["玉璧","竹简","铜铃","瓷杯","罗盘","金块","元宝"];
+const mineral=i=>`<use href="#item${i+1}"/>`;
+let active=0,timer;
+const buttons=entries.map((e,i)=>{
+ const b=document.createElement("button");
+ b.className="specimen";b.type="button";b.id="tab"+i;b.setAttribute("role","tab");
+ b.setAttribute("aria-controls","detail");b.setAttribute("aria-label","第 "+(i+1)+" 铲，"+e.title);
+ b.innerHTML=`<svg aria-hidden="true" class="stone" viewBox="0 0 44 44">${mineral(i)}</svg><span><small>第 ${i+1} 铲</small><b>${e.title}</b></span><span class="arrow" aria-hidden="true">›</span>`;
+ b.onclick=()=>show(i);
+ $("catalog").append(b);
+ return b;
+});
+function show(i){
+ active=i;
+ const e=entries[i];
+ buttons.forEach((b,k)=>{b.tabIndex=k===i?0:-1;b.setAttribute("aria-selected",String(k===i))});
+ $("gems").innerHTML=entries.slice(0,i+1).map((gem,k)=>`<g transform="translate(${115+k*143/(entries.length-1)} ${60-(k%2)*13-k*1.6}) scale(.91)">${mineral(k)}</g>`).join("");
+ $("number").textContent=digits(i)+" / "+digits(entries.length-1);
+ $("detail").setAttribute("aria-labelledby","tab"+i);
+ $("future-note").textContent=e.next?"再问一句　"+e.next:"";
+ $("stamp").textContent="第 "+(i+1)+" 铲 · "+names[i]+" ／ "+e.label;
+ $("question").textContent=e.q;
+ ["v1","l1","v2","l2"].forEach((id,k)=>$(id).textContent=e.stats[k]);
+ ["method","finding","limit"].forEach(id=>$(id).textContent=e[id]);
+ $("source").href="https://github.com/nickfast2025/AlgoDig/tree/v0.2.0/"+e.path;
+ $("cmd").textContent="python "+e.path+"/"+(e.script||"summary.py");
+ $("next").textContent=i+1<entries.length?"下一铲 · "+entries[i+1].title+" →":"回到第一铲 ↺";
+ $("copy").textContent="复制命令";
+}
+$("catalog").onkeydown=ev=>{
+ const n=entries.length, map={ArrowUp:(active+n-1)%n,ArrowLeft:(active+n-1)%n,ArrowRight:(active+1)%n,ArrowDown:(active+1)%n,Home:0,End:n-1};
+ if(!Object.hasOwn(map,ev.key))return;
+ ev.preventDefault();show(map[ev.key]);buttons[active].focus();
+};
+$("next").onclick=()=>{show((active+1)%entries.length);buttons[active].focus({preventScroll:true});$("catalog").scrollIntoView({block:"nearest"})};
+$("copy").onclick=async()=>{
+ clearTimeout(timer);
+ try {await navigator.clipboard.writeText($("cmd").textContent);$("copy").textContent="已复制"}
+ catch {const range=document.createRange();range.selectNodeContents($("cmd"));const s=getSelection();s.removeAllRanges();s.addRange(range);$("copy").textContent="请手动复制"}
+ timer=setTimeout(()=>$("copy").textContent="复制命令",1800);
+};
+show(entries.length-1);
+</script>
+</html>

@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 460" width="1120" height="460" role="img" aria-labelledby="title desc">
+<title id="title">算法考古局 · 宝藏图鉴</title>
+<desc id="desc">实物为已有实验，虚线为待验证方向。藏品材质与成绩无关。</desc>
+<defs id="artifacts">
+ <linearGradient id="jade" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#d7f1b1"/><stop offset=".42" stop-color="#5fc299"/><stop offset="1" stop-color="#146454"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fff2aa"/><stop offset=".45" stop-color="#f6c14d"/><stop offset="1" stop-color="#be7016"/></linearGradient>
+ <linearGradient id="silk"><stop stop-color="#bb7732"/><stop offset=".45" stop-color="#ffe3a3"/><stop offset="1" stop-color="#c58a49"/></linearGradient>
+ <linearGradient id="bronze"><stop stop-color="#835333"/><stop offset=".25" stop-color="#d8ac67"/><stop offset=".62" stop-color="#90a376"/><stop offset="1" stop-color="#515e42"/></linearGradient>
+ <linearGradient id="glaze"><stop stop-color="#659ca8"/><stop offset=".35" stop-color="#e3f8f0"/><stop offset=".7" stop-color="#c2e1df"/><stop offset="1" stop-color="#689aac"/></linearGradient>
+ <g id="item1">
+  <path d="M22 4a19 19 0 1 1-.01 0M22 16a7 7 0 1 0 .01 0" fill="#195a46" stroke="#153b32"/>
+  <path d="M22 2a19 19 0 1 1-.01 0M22 14a7 7 0 1 0 .01 0" fill="url(#jade)" fill-rule="evenodd" stroke="#305c46"/>
+  <g stroke="#255d4a" fill="none"><circle cx="22" cy="21" r="16.5"/><circle cx="22" cy="21" r="10"/>
+   <path d="M13 14q-4 0-1-3t4 1M28 11q0-5 4-1t-1 4M31 28q4 0 1 3t-4-1M16 31q0 5-4 1t1-4"/>
+  </g>
+  <path d="M6 17Q9 6 20 5" fill="none" stroke="#effcd5" stroke-width="2" stroke-linecap="round"/>
+ </g>
+ <g id="item2" stroke="#6e4726" stroke-linejoin="round">
+  <g fill="url(#silk)" transform="rotate(-9 22 22)">
+   <rect x="5" y="5" width="7" height="34" rx="1.4"/><rect x="12" y="5" width="7" height="34" rx="1.4"/><rect x="19" y="5" width="7" height="34" rx="1.4"/><rect x="26" y="5" width="7" height="34" rx="1.4"/><rect x="33" y="5" width="6" height="34" rx="1.4"/>
+   <path d="M4 11H40M4 33H40" stroke="#7d4124" stroke-width="2"/>
+   <path d="M8 16v6m0 3v3m7-13v3m0 4v8m7-15v8m0 2v2m7-11v5m0 3v6m7-14v3m0 3v4" stroke-linecap="round"/>
+  </g>
+ </g>
+ <g id="item3" stroke="#4b4327" stroke-linejoin="round">
+  <circle cx="22" cy="7" r="4" fill="none" stroke="#a07836" stroke-width="3"/>
+  <circle cx="22" cy="37" r="4.6" fill="url(#gold)"/>
+  <path d="M5 33Q11 26 11 18Q11 8 22 8T33 18Q33 26 39 33Q22 41 5 33Z" fill="url(#bronze)" stroke-width="1.5"/>
+  <path d="M11 16Q22 21 33 16M10 25Q22 30 34 25M7 30Q22 36 37 30M15 21l3 3 3-3 3 3 3-3" fill="none"/>
+  <path d="M16 15q2-4 5-4M14 18l-1 5" fill="none" stroke="#ffdda1" stroke-width="2"/>
+ </g>
+ <g id="item4" stroke="#254663" stroke-width="1.3">
+  <path d="M30 15Q44 10 41 20Q39 28 30 28" fill="none" stroke="#86b1be" stroke-width="4"/>
+  <rect x="12" y="33" width="16" height="5" rx="2" fill="url(#glaze)"/>
+  <path d="M3 12Q5 35 20 35T37 12Z" fill="url(#glaze)"/>
+  <ellipse cx="20" cy="12" rx="17" ry="5.6" fill="#e8f5ef"/>
+  <ellipse cx="20" cy="13" rx="13" ry="3.2" fill="#9f6340" stroke="#724831"/>
+  <path fill="none" d="M5 17Q20 24 35 17M7 25Q12 19 15 25T23 25T32 25M10 30Q20 35 30 30"/>
+ </g>
+ <g id="item5" stroke="#654223">
+  <circle cx="22" cy="23" r="19.5" fill="#805427"/>
+  <circle cx="22" cy="21" r="19" fill="url(#gold)"/>
+  <circle cx="22" cy="21" r="15.2" fill="#fff0ce"/>
+  <circle cx="22" cy="21" r="12.5" fill="none" stroke-dasharray="1 3" stroke-width="2"/>
+  <path d="M22 7V35M8 21H36" stroke="#8b774e"/>
+  <path d="M28 8 26 23 18 19Z" fill="#c65834"/><path d="M16 34 26 23 18 19Z" fill="#287367"/>
+  <circle cx="22" cy="21" r="2.7" fill="#ffcf64"/>
+ </g>
+ <g id="item6" stroke="#774514" stroke-width="1.2" stroke-linejoin="round">
+  <path d="m2 29 4-11 19-8 13 5 4 14-21 10Z" fill="url(#gold)"/>
+  <path d="m2 29 4-11 15 6v15Z" fill="#dd8c21"/>
+  <path d="m6 18 19-8 13 5-17 9Z" fill="#ffed91"/>
+  <path d="m13 18 12-5 6 2-10 5Z" fill="#e4af42" stroke-width=".8"/>
+  <path d="M24 25 35 20M7 21 5 27" stroke="#fff2a7" stroke-width="2"/>
+  <path d="M9 3v10M4 8h10M34 30v10M29 35h10" stroke="#efae2d" stroke-width="1.8" stroke-linecap="round"/>
+ </g>
+ <g id="item7" stroke="#74430f" stroke-width="1.2" stroke-linejoin="round">
+  <path d="M2 11Q8 13 22 15Q36 13 42 11L35 31Q34 38 22 38T9 31Z" fill="url(#gold)"/>
+  <path d="M2 11Q5 7 14 12H30Q39 7 42 11Q37 25 22 25T2 11Z" fill="#ffeb87"/>
+  <path d="M6 14Q22 20 38 14Q35 22 22 22T6 14Z" fill="#b76b17"/>
+  <path d="M10 18Q12 6 22 6T34 18Q22 25 10 18Z" fill="url(#gold)"/>
+  <path d="M15 13Q18 9 22 9M12 28Q16 32 21 32" stroke="#fff6b9" stroke-linecap="round" stroke-width="2.3" fill="none"/>
+ </g>
+</defs>
+<defs>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff9e8"/><stop offset="1" stop-color="#f2e6c9"/></linearGradient>
+ <linearGradient id="case" x2=".25" y2="1"><stop stop-color="#234c48"/><stop offset="1" stop-color="#112f30"/></linearGradient>
+ <g id="sparkle" fill="#c58424"><path d="M0 -9Q1 0 7 0Q0 1 0 9Q-1 0 -7 0Q-1 -1 0 -9"/></g>
+</defs>
+<rect width="1120" height="460" rx="21" fill="url(#case)"/>
+<rect x="11" y="11" width="1098" height="438" rx="13" stroke="#b69958" stroke-width="1.5" fill="none"/>
+<g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" text-anchor="middle">
+<g transform="translate(27 27)">
+<rect width="202" height="197" rx="9" y="3" fill="#092323"/>
+<rect width="202" height="195" rx="9" fill="url(#paper)"/>
+<rect x="6" y="6" width="190" height="183" rx="5" fill="none" stroke="#d3b880"/>
+<text x="18" y="30" text-anchor="start" font-size="17" font-weight="bold" fill="#896439" font-family="Georgia,serif">01</text>
+<ellipse cx="101" cy="97" rx="43" ry="5" fill="#633d10" fill-opacity=".14"/>
+<use xlink:href="#item1" transform="translate(57 13) scale(2)"/>
+<use xlink:href="#sparkle" transform="translate(158 41)"/>
+<use xlink:href="#sparkle" transform="translate(48 73) scale(.6)"/>
+<text x="101" y="122" font-size="17" font-weight="bold" fill="#815524">玉璧</text>
+<text x="101" y="150" font-size="23" font-weight="bold" fill="#153e38">三个时间窗</text>
+<text x="101" y="176" font-size="17" fill="#3c544e">净少错 543 条</text>
+</g>
+<g transform="translate(243 27)">
+<rect width="202" height="197" rx="9" y="3" fill="#092323"/>
+<rect width="202" height="195" rx="9" fill="url(#paper)"/>
+<rect x="6" y="6" width="190" height="183" rx="5" fill="none" stroke="#d3b880"/>
+<text x="18" y="30" text-anchor="start" font-size="17" font-weight="bold" fill="#896439" font-family="Georgia,serif">02</text>
+<ellipse cx="101" cy="97" rx="43" ry="5" fill="#633d10" fill-opacity=".14"/>
+<use xlink:href="#item2" transform="translate(57 13) scale(2)"/>
+<use xlink:href="#sparkle" transform="translate(158 41)"/>
+<use xlink:href="#sparkle" transform="translate(48 73) scale(.6)"/>
+<text x="101" y="122" font-size="17" font-weight="bold" fill="#815524">竹简</text>
+<text x="101" y="150" font-size="23" font-weight="bold" fill="#153e38">打乱顺序</text>
+<text x="101" y="176" font-size="17" fill="#3c544e">连续分段更准</text>
+</g>
+<g transform="translate(459 27)">
+<rect width="202" height="197" rx="9" y="3" fill="#092323"/>
+<rect width="202" height="195" rx="9" fill="url(#paper)"/>
+<rect x="6" y="6" width="190" height="183" rx="5" fill="none" stroke="#d3b880"/>
+<text x="18" y="30" text-anchor="start" font-size="17" font-weight="bold" fill="#896439" font-family="Georgia,serif">03</text>
+<ellipse cx="101" cy="97" rx="43" ry="5" fill="#633d10" fill-opacity=".14"/>
+<use xlink:href="#item3" transform="translate(57 13) scale(2)"/>
+<use xlink:href="#sparkle" transform="translate(158 41)"/>
+<use xlink:href="#sparkle" transform="translate(48 73) scale(.6)"/>
+<text x="101" y="122" font-size="17" font-weight="bold" fill="#815524">铜铃</text>
+<text x="101" y="150" font-size="23" font-weight="bold" fill="#153e38">白噪声训练</text>
+<text x="101" y="176" font-size="17" fill="#3c544e">15 dB 下 86.96%</text>
+</g>
+<g transform="translate(675 27)">
+<rect width="202" height="197" rx="9" y="3" fill="#092323"/>
+<rect width="202" height="195" rx="9" fill="url(#paper)"/>
+<rect x="6" y="6" width="190" height="183" rx="5" fill="none" stroke="#d3b880"/>
+<text x="18" y="30" text-anchor="start" font-size="17" font-weight="bold" fill="#896439" font-family="Georgia,serif">04</text>
+<ellipse cx="101" cy="97" rx="43" ry="5" fill="#633d10" fill-opacity=".14"/>
+<use xlink:href="#item4" transform="translate(57 13) scale(2)"/>
+<use xlink:href="#sparkle" transform="translate(158 41)"/>
+<use xlink:href="#sparkle" transform="translate(48 73) scale(.6)"/>
+<text x="101" y="122" font-size="17" font-weight="bold" fill="#815524">瓷杯</text>
+<text x="101" y="150" font-size="23" font-weight="bold" fill="#153e38">咖啡馆与路口</text>
+<text x="101" y="176" font-size="17" fill="#9b3e25">主测试未通过</text>
+</g>
+<g transform="translate(891 27)">
+<rect width="202" height="197" rx="9" y="3" fill="#092323"/>
+<rect width="202" height="195" rx="9" fill="url(#paper)"/>
+<rect x="6" y="6" width="190" height="183" rx="5" fill="none" stroke="#d3b880"/>
+<text x="18" y="30" text-anchor="start" font-size="17" font-weight="bold" fill="#896439" font-family="Georgia,serif">05</text>
+<ellipse cx="101" cy="97" rx="43" ry="5" fill="#633d10" fill-opacity=".14"/>
+<use xlink:href="#item5" transform="translate(57 13) scale(2)"/>
+<use xlink:href="#sparkle" transform="translate(158 41)"/>
+<use xlink:href="#sparkle" transform="translate(48 73) scale(.6)"/>
+<text x="101" y="122" font-size="17" font-weight="bold" fill="#815524">罗盘</text>
+<text x="101" y="150" font-size="23" font-weight="bold" fill="#153e38">自动选择模型</text>
+<text x="101" y="176" font-size="17" fill="#3c544e">AudioMNIST 84.63%</text>
+</g>
+<g transform="translate(27 238)">
+<rect width="202" height="197" rx="9" y="3" fill="#092323"/>
+<rect width="202" height="195" rx="9" fill="url(#paper)"/>
+<rect x="6" y="6" width="190" height="183" rx="5" fill="none" stroke="#d3b880"/>
+<text x="18" y="30" text-anchor="start" font-size="17" font-weight="bold" fill="#896439" font-family="Georgia,serif">06</text>
+<ellipse cx="101" cy="97" rx="43" ry="5" fill="#633d10" fill-opacity=".14"/>
+<use xlink:href="#item6" transform="translate(57 13) scale(2)"/>
+<use xlink:href="#sparkle" transform="translate(158 41)"/>
+<use xlink:href="#sparkle" transform="translate(48 73) scale(.6)"/>
+<text x="101" y="122" font-size="17" font-weight="bold" fill="#815524">金块</text>
+<text x="101" y="150" font-size="23" font-weight="bold" fill="#153e38">CPU 部署</text>
+<text x="101" y="176" font-size="17" fill="#3c544e">中位 1.07 毫秒</text>
+</g>
+<g transform="translate(243 238)">
+<rect width="202" height="197" rx="9" y="3" fill="#092323"/>
+<rect width="202" height="195" rx="9" fill="url(#paper)"/>
+<rect x="6" y="6" width="190" height="183" rx="5" fill="none" stroke="#d3b880"/>
+<text x="18" y="30" text-anchor="start" font-size="17" font-weight="bold" fill="#896439" font-family="Georgia,serif">07</text>
+<ellipse cx="101" cy="97" rx="43" ry="5" fill="#633d10" fill-opacity=".14"/>
+<use xlink:href="#item7" transform="translate(57 13) scale(2)"/>
+<use xlink:href="#sparkle" transform="translate(158 41)"/>
+<use xlink:href="#sparkle" transform="translate(48 73) scale(.6)"/>
+<text x="101" y="122" font-size="17" font-weight="bold" fill="#815524">元宝</text>
+<text x="101" y="150" font-size="23" font-weight="bold" fill="#153e38">C++ 离线识别</text>
+<text x="101" y="176" font-size="17" fill="#3c544e">中位 0.33 毫秒</text>
+</g>
+<g transform="translate(459 238)">
+<rect x="2" y="2" width="198" height="191" rx="9" stroke="#bdcdb7" stroke-dasharray="8 7" stroke-width="2" fill="#ffffff" fill-opacity=".025"/>
+<g transform="translate(63 18) scale(1.72)" stroke="#bccebd" fill="none" stroke-width="1.55" stroke-dasharray="3 3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 4Q22 14 30 4L43 13 36 23 31 20 31 40H13V20L8 23 1 13Z"/><path d="M17 21H27M23 17L27 21 23 25"/></g>
+<text x="101" y="122" font-size="17" font-weight="bold" fill="#edcb83">待挖 · HOG</text>
+<text x="101" y="150" font-size="23" font-weight="bold" fill="#f9f3df">图像平移</text>
+<text x="101" y="176" font-size="17" fill="#c2d5c7">挪两格还认得吗？</text>
+</g>
+<g transform="translate(675 238)">
+<rect x="2" y="2" width="198" height="191" rx="9" stroke="#bdcdb7" stroke-dasharray="8 7" stroke-width="2" fill="#ffffff" fill-opacity=".025"/>
+<g transform="translate(63 18) scale(1.72)" stroke="#bccebd" fill="none" stroke-width="1.55" stroke-dasharray="3 3" stroke-linejoin="round" stroke-linecap="round"><path d="M4 7H40V36H4ZM8 14H16M28 14H36M8 27H36M16 20H28"/></g>
+<text x="101" y="122" font-size="17" font-weight="bold" fill="#edcb83">待挖 · BM25</text>
+<text x="101" y="150" font-size="23" font-weight="bold" fill="#f9f3df">检索词距</text>
+<text x="101" y="176" font-size="17" fill="#c2d5c7">靠得近就更准吗？</text>
+</g>
+<g transform="translate(891 238)">
+<rect x="2" y="2" width="198" height="191" rx="9" stroke="#bdcdb7" stroke-dasharray="8 7" stroke-width="2" fill="#ffffff" fill-opacity=".025"/>
+<g transform="translate(63 18) scale(1.72)" stroke="#bccebd" fill="none" stroke-width="1.55" stroke-dasharray="3 3" stroke-linejoin="round" stroke-linecap="round"><path d="M3 16H33Q32 38 18 38T3 16ZM33 19Q43 15 41 23T31 29M13 11Q9 9 13 4M23 11Q19 9 23 4"/></g>
+<text x="101" y="122" font-size="17" font-weight="bold" fill="#edcb83">待挖 · Fisher</text>
+<text x="101" y="150" font-size="23" font-weight="bold" fill="#f9f3df">咖啡馆现场</text>
+<text x="101" y="176" font-size="17" fill="#c2d5c7">现场录音也有效吗？</text>
+</g>
+</g></svg>

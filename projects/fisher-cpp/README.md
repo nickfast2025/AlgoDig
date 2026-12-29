@@ -6,7 +6,7 @@
 
 ## 试一句 eight
 
-Windows 版保留程序旁边的 `models` 文件夹。双击 `FisherWords.exe`，选择一条只读了一个英语数字的 WAV。结果窗口会显示数字、英文和用到的模型。程序只读取本地文件，无需安装 Python。训练和导出权重仍用 Python，仓库提供[源码构建步骤](REPRODUCE.md)。
+[下载 Windows x64 版](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Fisher-Windows-x64.zip)，完整解压，保留程序旁边的 `models` 文件夹。双击 `FisherWords.exe`，选择一条只读了一个英语数字的 WAV。结果窗口会显示数字、英文和用到的模型。程序只读取本地文件，无需安装 Python。训练和导出权重仍用 Python，仓库提供[源码构建步骤](REPRODUCE.md)。
 
 ```powershell
 .\FisherWords.exe .\eight.wav .\two.wav

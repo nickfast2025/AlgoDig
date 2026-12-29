@@ -1,6 +1,6 @@
-# What does a frame shuffle actually remove?
+# 第二铲 · What does a frame shuffle actually remove?
 
-[算法考古局 #1](https://github.com/nickfast2025/AlgoDig/issues/1) · [Fisher Words](../../projects/fisher-words/) · [每折错误数](digest.csv) · [文件名排序复查](path.csv) · [追踪 02 · 训练时加白噪声](../fsdd-noise/)
+[算法考古局 #1](https://github.com/nickfast2025/AlgoDig/issues/1) · [Fisher Words](../../projects/fisher-words/) · [每折错误数](digest.csv) · [文件名排序复查](path.csv) · [第三铲 · 训练时加白噪声](../fsdd-noise/)
 
 **同一把洗牌规则，和每条录音各洗各的，测的并不是同一个问题。** 在下面的探索实验中，固定洗牌保留了可学习的位置分组。逐条洗牌打破了录音之间的对应。两者仍保留了每帧已有的局部变化信息。只有 6 位说话人，不能用这些结果估算所有语音任务里时间信息的比重。
 

@@ -6,7 +6,29 @@
 
 我们是 **算法考古局 · AlgoDig**。每次从旧论文里挖出一个算法，找出它丢掉了什么，改一个地方，再请今天的对手来比一场。挖到宝就开源，挖到坑就标出来。
 
-[第一件工具](projects/fisher-words/) · [论文 PDF](digs/001-fisher/paper.pdf) · [第七铲 · C++ 识别器](projects/fisher-cpp/) · [下一铲挖什么](CONTRIBUTING.md) · [English](README.en.md)
+**[下载 Windows 数字识别器](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Fisher-Windows-x64.zip)**　·　[下载交互图鉴](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Treasures.html)　·　[版本记录](CHANGELOG.md)　·　[English](README.en.md)
+
+## 算法考古局 · 宝藏图鉴
+
+**Fisher Words　｜　已入藏 7 件 · 待挖 3 处**
+
+[![七件实物标记已经完成的七次研究，三个虚线展位留给尚待验证的方向](docs/collection.svg)](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Treasures.html)
+
+实物标记已有证据的发现，虚线标记待验证的方向。点击下表中的藏品编号看实验记录。下载[交互图鉴](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Treasures.html)后，直接用浏览器打开即可逐件查看。
+
+| 藏品 | 这一铲发现了什么 | 还要注意什么 |
+| --- | --- | --- |
+| [**01 玉璧 · 三个时间窗**](digs/001-fisher/) | 15 个单词分类任务全部少错，25,554 条录音里净少错 **543 条**。 | 11 项从落后变为领先常规双向 GRU 的三次均值。给 GRU 同样的窗口后，剩 8 项。 |
+| [**02 竹简 · 打乱顺序**](sandbox/fsdd-shuffle/) | 维度相同，连续分段比每条录音独立洗牌高 **1.23 个百分点**。 | 换一种训练记录顺序，差距缩到 0.73 个百分点。 |
+| [**03 铜铃 · 白噪声训练**](sandbox/fsdd-noise/) | 把等量复制的原声副本换成加噪副本，15 dB 白噪声下分段 Fisher 从 78.67% 提至 **86.96%**，同样加噪的 GRU 为 86.97%。 | 5 dB 强白噪声下，GRU 领先 3.66 个百分点。 |
+| [**04 瓷杯 · 咖啡馆与路口**](sandbox/hd-scenes/) | **主测试未通过**。与等量复制原声相比，15 dB 时两处分别变动 +0.09、−1.05 个百分点。 | 更吵的 5 dB 混音下分别提高 5.77、3.35 个百分点。背景为后期混入。 |
+| [**05 罗盘 · 自动选择模型**](sandbox/adaptive-noise/) | 听一条录音再决定用哪个模型。AudioMNIST 五种条件等权平均 **84.63%**，超过两个固定方案。 | 海德堡数字上 83.22%，略低于固定加噪版的 83.23%。 |
+| [**06 金块 · CPU 部署**](sandbox/cpu-cost/) | 原精度精简版 Fisher 常驻识别中位 **1.07 毫秒**，PyTorch 双向 GRU 为 1.81 毫秒。 | 两份模型文件合计，Fisher 末层单精度版约 312 KB，GRU 约 174 KB。 |
+| [**07 元宝 · C++ 识别器**](projects/fisher-cpp/) | 同一对权重，常驻中位耗时从 1.12 降到 **0.33 毫秒**。程序和模型共 964,640 字节。 | 仅测一台 Windows 笔记本。10,589 条录音各测五个版本，和归档的 Python 预测一致，含两版共同的错误。 |
+
+第二、三铲使用 6 位说话人的 FSDD 数据，轮流留出 1 人测试。第四至七铲用 FSDD 训练，在其他英语数字语料上测试。第六、七铲是分开计时的两次实验。[第一铲论文 PDF](digs/001-fisher/paper.pdf) 只报告当时的研究，新增实验单独归档。
+
+**现在就试**　完整解压 [Windows x64 压缩包](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Fisher-Windows-x64.zip)，保留 `models` 文件夹，双击 `FisherWords.exe` 选择一条只说了一个英语数字的 WAV。无需安装 Python。程序未签名，会把其他声音也分到 0–9 中的一类。[校验值与适用范围](CHANGELOG.md)
 
 ## 001　Fisher Words ｜ 一个词，听三遍？
 
@@ -33,24 +55,6 @@
 [逐语言结果与局限](digs/001-fisher/) · [查看原始汇总表](digs/001-fisher/replication/stats/languages.csv)
 
 </details>
-
-### 论文之后，Fisher 又挖出了什么？
-
-**第七铲，程序加两份模型，能塞进 1 MB 吗？** Windows x64 实测共 964,640 字节。用同一对权重，识别单个英语数字的常驻中位耗时从 Python 版的 1.12 毫秒降到 C++ 版的 0.33 毫秒。[看源码、测速与准确率](projects/fisher-cpp/)
-
-| 研究记录 | 想弄清什么 | 我们看到了什么 |
-| --- | --- | --- |
-| [原论文 · 三个时间窗](digs/001-fisher/) | 老算法记住开头、中间和结尾，识别会更准吗？ | 15 个任务中 Fisher 全部少错，11 个从落后变为领先常规 GRU 的三次均值。 |
-| [追踪 01 · 打乱顺序](sandbox/fsdd-shuffle/) | 维度相同，时间窗的位置有没有用？ | 连续分段优于逐条打乱，改变训练记录顺序后，平均差距从 1.23 变成 0.73 个百分点。 |
-| [追踪 02 · 白噪声训练](sandbox/fsdd-noise/) | 训练加噪能否帮模型听清嘈杂的录音？ | 三种模拟噪声下都少错。原声比等量对照低 0.23 个百分点，强白噪声下落后同样加噪训练的 GRU 3.66 个百分点。 |
-| [追踪 03 · 咖啡馆和路口](sandbox/hd-scenes/) | 换一套语音，混入实录背景声，收益还在吗？ | 15 dB 主测试未通过。5 dB 压力测试中，咖啡馆和路口分别提高 5.77 和 3.35 个百分点。 |
-| [追踪 04 · 自动选择模型](sandbox/adaptive-noise/) | 只听当前录音，能兼顾安静和嘈杂场景吗？ | AudioMNIST 五项等权平均 84.63%，超过两种固定方案。海德堡平均 83.22%，固定加噪版 83.23%。 |
-| [追踪 05 · CPU 部署](sandbox/cpu-cost/) | 两个模型都要存，会不会太大？ | Fisher 精简后两份文件合计约 622 KB，末层单精度版约 312 KB，双向 GRU 约 174 KB。 |
-| [追踪 06 · C++ 识别器](projects/fisher-cpp/) | 移植后会多认错吗？ | 10,589 条英语数字各回放五个版本，模型选择和数字判断均与 Python Fisher 一致。两版也会一起认错。 |
-
-前两次追踪使用同一批 FSDD 录音，6 人轮流留出 1 人测试。后续用 FSDD 训练，在其他英语数字语料上测试，实录背景声在后期混入。原论文的 15 个任务单独统计。`fisher-words fit` 仍按原方法训练。
-
-**下一铲**　换一家咖啡馆，让新说话人在现场读词，收益还在吗？[接着做这组对照](CONTRIBUTING.md#接着做一次追踪)。
 
 ### 想用它？拿两个词试试
 
@@ -89,13 +93,13 @@ python projects/fisher-cpp/summary.py
 
 [自己跑 65,536 个输入，看结论怎么翻转 →](sandbox/)
 
-## 下一铲，谁来挖？
+## 虚线展位 · 下一铲，谁来挖？
 
-| 线索 | 准备怎么验 |
+| 待验证的方向 | 怎样才算发现了新东西？ |
 | --- | --- |
-| [语音 · 洗牌会怎样？](https://github.com/nickfast2025/AlgoDig/issues/1) | [六人数字实验](sandbox/fsdd-shuffle/)中，两种洗牌给出了不同答案。欢迎换一套录音检验。 |
-| 图像 · 衣服挪两格，HOG 还认得吗？ | 比较原版、位置容错版和小型 CNN，给三方相同的平移样本。 |
-| 搜索 · 老检索器能不能读懂词组？ | 给 BM25 加相邻词信息，在同一语料上与原版和向量检索比较。 |
+| [咖啡馆现场录音](CONTRIBUTING.md#接着做一次追踪) | 请新说话人在安静处和真实咖啡馆分别读词，分开报告现场录音与后期混音。 |
+| [图像 · HOG](CONTRIBUTING.md#其他可以接手的问题) | 衣服挪两格，HOG 还认得吗？给位置容错版、原版与小型 CNN 相同的平移样本。 |
+| [搜索 · BM25](CONTRIBUTING.md#其他可以接手的问题) | 给 BM25 加词距信息，在同一语料和候选范围内与原版及向量检索比较。 |
 
 欢迎在 [Issues](https://github.com/nickfast2025/AlgoDig/issues/new/choose) 里推荐一个被遗忘的算法，或贴出一次没能复现的结果。[参与指南](CONTRIBUTING.md)
 

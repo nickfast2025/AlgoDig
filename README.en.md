@@ -1,6 +1,6 @@
 # AlgoDig · Old algorithms, new jobs
 
-[中文](README.md) · [Install Fisher Words](projects/fisher-words/) · [Paper](digs/001-fisher/paper.pdf) · [Reproduction](digs/001-fisher/replication/README.md)
+[中文](README.md) · [Windows x64 digit recognizer](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Fisher-Windows-x64.zip) · [Interactive collection in Chinese](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-Treasures.html) · [Install Fisher Words](projects/fisher-words/) · [Paper](digs/001-fisher/paper.pdf) · [Reproduction](digs/001-fisher/replication/README.md)
 
 What information did a classic algorithm discard? Restore one piece, give a capable baseline the same advantage and report where the idea breaks. Each dig pairs a research question with a tool you can use.
 
@@ -38,20 +38,25 @@ The regional gap was +0.13 percentage points (exploratory 95% speaker-ID interva
 
 Run `python digs/001-fisher/replication/stats/check_scores.py` to audit archived totals using only Python. We also refit both Fisher models from cached cepstra with the new tool. All 25,554 predictions per model matched the research implementation locally. This is a consistency check, not independent replication.
 
-### What happened after the paper?
+### Seven finds · the paper and six follow-ups
 
 The first two follow-ups use the same 3,000 FSDD spoken digits from six speakers, holding out one speaker at a time. Later studies train on FSDD and evaluate other corpora mixed with recorded backgrounds. All are separate from the paper's 15 tasks. The default Fisher Words training command is unchanged.
 
-| Follow-up | Finding | Limitation |
+| Collection | Finding | Limitation |
 | --- | --- | --- |
-| [01 · Shuffle frame positions](sandbox/fsdd-shuffle/) | With the same number of features, contiguous windows outperformed independent per-clip shuffles on average. | Changing the training record order moved the gap from 1.23 to 0.73 percentage points. |
-| [02 · Train with white noise](sandbox/fsdd-noise/) | At 15 dB white test noise, replacing duplicate training clips with noisy copies raised regional Fisher accuracy from 78.67% to 86.96%. The equally augmented BiGRU reached 86.97%. | Fisher lost 0.23 points on original audio versus duplication. At 5 dB white noise, the augmented BiGRU led by 3.66 points. |
-| [03 · Café and traffic mixtures](sandbox/hd-scenes/) | The 15 dB primary test failed. At 5 dB, white-noise training improved regional Fisher by 5.77 points on café mixtures and 3.35 points on traffic mixtures. | One background recording per site, added to studio speech. [Reproduction](sandbox/hd-scenes/REPRODUCE.md) |
-| [04 · Choose one model per clip](sandbox/adaptive-noise/) | On 5,499 AudioMNIST digits, regional Fisher averaged 84.63% across five equally weighted conditions, above both fixed alternatives. | The same criteria failed on the retrospective Heidelberg replay. Both corpora share the same background sources. [Reproduction](sandbox/adaptive-noise/REPRODUCE.md) |
-| [05 · CPU deployment](sandbox/cpu-cost/) | On a Core i7-14700HX, resident regional Fisher took 1.07 ms per WAV at the median vs 1.81 ms for BiGRU. The BiGRU weights were smaller. | One Windows laptop, Python and PyTorch CPU, single requests. [Protocol and checks](sandbox/cpu-cost/REPRODUCE.md) |
-| [06 · Native C++17 inference](projects/fisher-cpp/) | The Windows x64 executable and two models total 964,640 bytes. With the same weights, median warm latency fell from 1.12 ms in Python to 0.33 ms in C++. | The same digit and model were selected for 10,589 recordings in five conditions each. Both implementations share recognition errors. [Build and verify](projects/fisher-cpp/REPRODUCE.md) |
+| [01 · Temporal pooling](digs/001-fisher/) | Regional Fisher made 543 fewer errors over 25,554 test clips. | The paper covers isolated words and predates the follow-ups. |
+| [02 · Shuffle frame positions](sandbox/fsdd-shuffle/) | With the same number of features, contiguous windows outperformed independent per-clip shuffles on average. | Changing the training record order moved the gap from 1.23 to 0.73 percentage points. |
+| [03 · Train with white noise](sandbox/fsdd-noise/) | At 15 dB white test noise, replacing duplicate training clips with noisy copies raised regional Fisher accuracy from 78.67% to 86.96%. The equally augmented BiGRU reached 86.97%. | Fisher lost 0.23 points on original audio versus duplication. At 5 dB white noise, the augmented BiGRU led by 3.66 points. |
+| [04 · Café and traffic mixtures](sandbox/hd-scenes/) | The 15 dB primary test failed. At 5 dB, white-noise training improved regional Fisher by 5.77 points on café mixtures and 3.35 points on traffic mixtures. | One background recording per site, added to studio speech. [Reproduction](sandbox/hd-scenes/REPRODUCE.md) |
+| [05 · Choose one model per clip](sandbox/adaptive-noise/) | On 5,499 AudioMNIST digits, regional Fisher averaged 84.63% across five equally weighted conditions, above both fixed alternatives. | The same criteria failed on the retrospective Heidelberg replay. Both corpora share the same background sources. [Reproduction](sandbox/adaptive-noise/REPRODUCE.md) |
+| [06 · CPU deployment](sandbox/cpu-cost/) | On a Core i7-14700HX, resident regional Fisher took 1.07 ms per WAV at the median vs 1.81 ms for BiGRU. The BiGRU weights were smaller. | One Windows laptop, Python and PyTorch CPU, single requests. [Protocol and checks](sandbox/cpu-cost/REPRODUCE.md) |
+| [07 · Native C++17 inference](projects/fisher-cpp/) | The Windows x64 executable and two models total 964,640 bytes. With the same weights, median warm latency fell from 1.12 ms in Python to 0.33 ms in C++. | The same digit and model were selected for 10,589 recordings in five conditions each. Both implementations share recognition errors. [Build and verify](projects/fisher-cpp/REPRODUCE.md) |
 
 Check the stored counts without training via `python sandbox/fsdd-shuffle/summary.py` and `python sandbox/fsdd-noise/summary.py`. [Reproduce the noise study from audio](sandbox/fsdd-noise/REPRODUCE.md). Can this training recipe help new speakers in a real café? [Propose a follow-up](https://github.com/nickfast2025/AlgoDig/issues/new?template=follow-up.md).
+
+### Open directions
+
+The dashed spaces in the [collection](docs/collection.svg) mark proposed work on real café recordings, spatial tolerance for HOG, and term proximity for BM25. Only completed studies are numbered.
 
 ## Join in
 
