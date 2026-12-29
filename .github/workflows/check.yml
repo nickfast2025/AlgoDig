@@ -23,9 +23,11 @@ jobs:
           python sandbox/fsdd-shuffle/summary.py
           python sandbox/fsdd-noise/summary.py
           python sandbox/hd-scenes/summary.py
+          python sandbox/adaptive-noise/summary.py
       - name: Verify the tool and synthetic demo
         run: |
           python -m pip install ./projects/fisher-words
+          python sandbox/adaptive-noise/test_gate.py
           python -m unittest discover -s projects/fisher-words -v
           fisher-words demo
           python sandbox/sigmoid.py

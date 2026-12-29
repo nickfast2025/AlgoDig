@@ -40,6 +40,7 @@ python digs/001-fisher/replication/stats/check_scores.py
 python sandbox/fsdd-shuffle/summary.py
 python sandbox/fsdd-noise/summary.py
 python sandbox/hd-scenes/summary.py
+python sandbox/adaptive-noise/summary.py
 python sandbox/sigmoid.py
 python -m pip install ./projects/fisher-words
 python -m unittest discover -s projects/fisher-words -v
