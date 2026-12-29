@@ -22,6 +22,7 @@ jobs:
         run: |
           python sandbox/fsdd-shuffle/summary.py
           python sandbox/fsdd-noise/summary.py
+          python sandbox/hd-scenes/summary.py
       - name: Verify the tool and synthetic demo
         run: |
           python -m pip install ./projects/fisher-words

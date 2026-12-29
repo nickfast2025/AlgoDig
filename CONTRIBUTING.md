@@ -12,7 +12,7 @@
 
 选一条已有的研究记录，接着问它还没回答的问题。[提交追踪提案](https://github.com/nickfast2025/AlgoDig/issues/new?template=follow-up.md)时附上原链接。一次改一个条件，留下对照、逐组结果和复现命令。复现失败、发现适用边界、提出更公平的对照都值得记下来。
 
-**例如，白噪声训练能帮模型听清真实咖啡馆里的新说话人吗？** [上次实验](sandbox/fsdd-noise/)用了合成噪声。下一步可以这样做。
+**例如，白噪声训练能帮模型听清真实咖啡馆里的新说话人吗？** 我们测过[合成噪声](sandbox/fsdd-noise/)和[实录背景混音](sandbox/hd-scenes/)。下一步可以这样做。
 
 1. 找独立的新说话人，让他们在安静环境和真实咖啡馆分别说同一组词。事先划分训练和测试人员，记录采集许可。把真实场景录音和后期混入背景声的录音分开报告。
 2. 固定说话人、词表、模型和特征，比较原声、原声加等量复制、原声加 15 dB 白噪声副本。给双向 GRU 同样的训练材料。先写下主指标、可接受的原声代价和停止规则。
@@ -39,6 +39,7 @@
 python digs/001-fisher/replication/stats/check_scores.py
 python sandbox/fsdd-shuffle/summary.py
 python sandbox/fsdd-noise/summary.py
+python sandbox/hd-scenes/summary.py
 python sandbox/sigmoid.py
 python -m pip install ./projects/fisher-words
 python -m unittest discover -s projects/fisher-words -v

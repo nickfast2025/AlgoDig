@@ -40,12 +40,13 @@ Run `python digs/001-fisher/replication/stats/check_scores.py` to audit archived
 
 ### What happened after the paper?
 
-These two follow-ups use the same 3,000 FSDD spoken digits from six speakers, holding out one speaker at a time. We keep them separate from the paper's 15 tasks. The default Fisher Words training command is unchanged.
+The first two follow-ups use the same 3,000 FSDD spoken digits from six speakers, holding out one speaker at a time. The third trains on FSDD and tests on 5,090 English Heidelberg Digits mixed with recorded backgrounds. All three are separate from the paper's 15 tasks. The default Fisher Words training command is unchanged.
 
 | Follow-up | Finding | Limitation |
 | --- | --- | --- |
 | [01 · Shuffle frame positions](sandbox/fsdd-shuffle/) | With the same number of features, contiguous windows outperformed independent per-clip shuffles on average. | Changing the training record order moved the gap from 1.23 to 0.73 percentage points. |
 | [02 · Train with white noise](sandbox/fsdd-noise/) | At 15 dB white test noise, replacing duplicate training clips with noisy copies raised regional Fisher accuracy from 78.67% to 86.96%. The equally augmented BiGRU reached 86.97%. | Fisher lost 0.23 points on original audio versus duplication. At 5 dB white noise, the augmented BiGRU led by 3.66 points. |
+| [03 · Café and traffic mixtures](sandbox/hd-scenes/) | The 15 dB primary test failed. At 5 dB, white-noise training improved regional Fisher by 5.77 points on café mixtures and 3.35 points on traffic mixtures. | One background recording per site, added to studio speech. [Reproduction](sandbox/hd-scenes/REPRODUCE.md) |
 
 Check the stored counts without training via `python sandbox/fsdd-shuffle/summary.py` and `python sandbox/fsdd-noise/summary.py`. [Reproduce the noise study from audio](sandbox/fsdd-noise/REPRODUCE.md). Can this training recipe help new speakers in a real café? [Propose a follow-up](https://github.com/nickfast2025/AlgoDig/issues/new?template=follow-up.md).
 
