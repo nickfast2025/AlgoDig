@@ -29,7 +29,14 @@ a{color:var(--green);font-weight:650}footer{padding-top:18px;border-top:1px soli
 <div id="rows" role="table" aria-label="各任务准确率，百分比"></div>
 <p>只把「整词 Fisher &lt; 对手三次平均 &lt; 分段 Fisher」计为反超。数字为准确率（%），比较使用未舍入的计数。“三次都反超”要求每个随机种子单独满足条件。总差值按语言等权计算。</p>
 <footer>这里切换的是已归档的预测汇总。常规与分段 GRU 使用相同的三个训练种子。实测排名不代表统计显著性。<br>
-<a href="../digs/001-fisher/paper.pdf">读论文</a>　<a href="../digs/001-fisher/replication/stats/languages.csv">查看 CSV</a>　<a href="https://github.com/nickfast2025/AlgoDig">项目主页</a></footer>
+<a href="../digs/001-fisher/paper.pdf">读论文</a>　<a href="../digs/001-fisher/replication/stats/languages.csv">查看 CSV</a>　<a href="https://github.com/nickfast2025/AlgoDig">项目主页</a>　<a href="treasures.html">宝藏图鉴</a></footer>
+<script>
+if(location.protocol==="https:"){
+ for(const link of document.querySelectorAll('a[href^="../digs/"]')){
+   link.href="https://github.com/nickfast2025/AlgoDig/blob/main/"+link.getAttribute("href").slice(3);
+ }
+}
+</script>
 </article></main>
 <script>
 const results = [["cs", 3020, 360, 322, [2676, 2713, 2717], [2715, 2679, 2709]], ["uk", 1034, 71, 56, [966, 964, 962], [966, 952, 965]], ["et", 1673, 253, 234, [1427, 1428, 1424], [1426, 1436, 1437]], ["tr", 1854, 290, 272, [1614, 1599, 1617], [1617, 1617, 1620]], ["mn", 1563, 250, 208, [1341, 1344, 1340], [1350, 1348, 1363]], ["ky", 974, 228, 175, [783, 772, 786], [815, 803, 810]], ["ar", 1101, 187, 142, [923, 917, 922], [934, 931, 930]], ["fy-NL", 1502, 314, 281, [1218, 1221, 1218], [1217, 1213, 1209]], ["sv-SE", 5809, 1828, 1755, [4099, 4033, 4079], [4036, 4007, 4089]], ["mt", 1152, 241, 223, [917, 904, 910], [924, 910, 916]], ["id", 3315, 474, 373, [2919, 2938, 2941], [2970, 2984, 2951]], ["br", 812, 158, 129, [684, 679, 682], [673, 679, 673]], ["rm-sursilv", 837, 177, 145, [672, 679, 705], [709, 698, 694]], ["ga-IE", 378, 35, 27, [352, 348, 351], [358, 351, 354]], ["zh-CN", 530, 53, 34, [493, 493, 492], [494, 495, 492]]]; // DATA

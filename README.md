@@ -14,7 +14,9 @@
 
 [![项目 001 Fisher Words 的七项进展与一项待验证的现场录音实验。右侧为两个独立候选项目 HOG 和 BM25](docs/collection.svg)](https://github.com/nickfast2025/AlgoDig/releases/download/v0.2.0/AlgoDig-001-Fisher-Words.html)
 
-左侧虚线是 Fisher Words 的后续实验。右侧虚线是两个独立的候选项目，[HOG 图像识别](https://github.com/nickfast2025/AlgoDig/issues/2)和 [BM25 文本检索](https://github.com/nickfast2025/AlgoDig/issues/3)。[Sigmoid 查表](sandbox/)单列为独立试掘。
+左侧虚线是 Fisher Words 的后续实验。右侧虚线是两个独立的候选项目，[HOG 图像识别](https://github.com/nickfast2025/AlgoDig/issues/2)和 [BM25 文本检索](sandbox/bm25-order/)。[Sigmoid 查表](sandbox/)单列为独立试掘。
+
+> **候选项目 · BM25 正在征集反例**　搜“红色女款外套”，为什么卖黑色外套的店排第一？[在线换个写法试试](https://nickfast2025.github.io/AlgoDig/bm25-order/#coat) · [看 36 种组合](sandbox/bm25-order/) · [到 #3 出题](https://github.com/nickfast2025/AlgoDig/issues/3)
 
 <a id="fisher-words"></a>
 
@@ -108,7 +110,7 @@ python projects/fisher-cpp/summary.py
 | 独立候选项目 | 怎样才算发现了新东西？ |
 | --- | --- |
 | [HOG · 图像识别](https://github.com/nickfast2025/AlgoDig/issues/2) | 衣服挪两格，HOG 还认得吗？给位置容错版、原版与小型 CNN 相同的平移样本。 |
-| [BM25 · 文本检索](https://github.com/nickfast2025/AlgoDig/issues/3) | 给 BM25 加入词序和词距信息，在同一语料和候选范围内与原版及向量检索比较。 |
+| [BM25 · 文本检索](sandbox/bm25-order/) | 要求词序相同，能分清车票方向，也可能把缺货的店排在前面。[试四道手写例题](https://nickfast2025.github.io/AlgoDig/bm25-order/)，或帮忙审查 [SciFact 评测计划](sandbox/bm25-order/PLAN.md)。正式评测尚未开始。 |
 
 欢迎在 [Issues](https://github.com/nickfast2025/AlgoDig/issues/new/choose) 里推荐一个被遗忘的算法，或贴出一次没能复现的结果。[参与指南](CONTRIBUTING.md)
 

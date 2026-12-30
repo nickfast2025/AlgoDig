@@ -188,6 +188,6 @@
 <g transform="translate(63 18) scale(1.72)" stroke="#bccebd" fill="none" stroke-width="1.55" stroke-dasharray="3 3" stroke-linejoin="round" stroke-linecap="round"><path d="M4 7H40V36H4ZM8 14H16M28 14H36M8 27H36M16 20H28"/></g>
 <text x="101" y="122" font-size="17" font-weight="bold" fill="#edcb83">文本检索</text>
 <text x="101" y="150" font-size="27" font-weight="bold" fill="#f9f3df">BM25</text>
-<text x="101" y="176" font-size="17" fill="#c2d5c7">比较词序和词距</text>
+<text x="101" y="176" font-size="17" fill="#c2d5c7">方案讨论 · 可试用</text>
 </g>
 </g></svg>

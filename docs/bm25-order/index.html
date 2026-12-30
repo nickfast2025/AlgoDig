@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>给搜索出道题 · BM25 ｜ 算法考古局</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f1e3;--ink:#163a35;--teal:#11665a;--muted:#53645b;--line:#d2cab6;--gold:#f6c265;--cream:#fffdf6;--rust:#944821}
+body{margin:0;color:var(--ink);background:radial-gradient(#94836222 .8px,transparent 1px) 0 0/15px 15px,var(--paper);font:16px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button{border:none;border-radius:7px;background:var(--ink);color:var(--cream);padding:9px 17px;font-weight:bold}
+button:hover{filter:brightness(1.12)}button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #b46c2f;outline-offset:3px}
+input,textarea,select{width:100%;border-radius:6px;border:1px solid #b6bfaf;background:var(--cream);padding:10px 13px;min-width:0}
+a{color:var(--teal);text-underline-offset:4px}
+h1,h2,p{margin:0}small{font-size:13px;color:var(--muted)}
+main{max-width:1130px;padding:0 32px 28px;margin:auto}
+header,footer,.line,.hero,.tabs{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:19px 0;border-bottom:1px solid #baaf98;font-weight:700}
+header .brand{display:flex;gap:9px;align-items:center;letter-spacing:.07em}
+header a{font-size:14px}
+.mono,.tag,.score{font-family:"Cascadia Mono",Consolas,monospace;font-variant-numeric:tabular-nums}
+.mono{font-size:13px}.tag{font-size:13px;letter-spacing:.09em;color:var(--rust);font-weight:bold}
+.hero{padding:21px 0 20px}
+.hero p{font-size:15px;color:#466058}
+h1{font:900 clamp(32px,4.4vw,51px)/1.32 "Songti SC","SimSun",serif;margin:4px 0 7px}
+.hero svg{width:235px;max-width:26%}
+.tabs{justify-content:flex-start;flex-wrap:wrap;gap:8px;margin:0 0 17px}
+.tabs button,.secondary{border:1px solid #bdb69f;background:#fffdf689;color:var(--ink);font-size:14px;padding:8px 15px}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff4d8;box-shadow:inset 0 -3px var(--gold)}
+.tabs button:hover,.secondary:hover{border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:stretch}
+.sheet{background:var(--cream);box-shadow:0 3px #e1dbc7;border:1px solid var(--line);border-radius:12px;padding:21px 23px}
+.sheet>.line:first-child{margin-bottom:15px}
+h2{font:800 21px/1.4 "Microsoft YaHei",sans-serif}
+.field{display:block;margin:12px 0 0;font-size:14px;font-weight:600}
+.field input,.field select{display:block;margin-top:5px;font-size:16px;font-weight:400}
+#q{background:#f3f6ed;font-weight:600;border-color:#8aa997}
+.guide{font-size:13px;margin-top:12px;color:var(--muted)}
+.orders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 10px;margin-top:7px;border-top:1px dashed var(--line)}
+.orders .field{font-size:13px;margin-top:8px}
+.orders select{font-size:14px;padding:7px 5px}
+.summary{margin-top:20px}
+.summary table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.summary th,.summary td{padding:8px 5px;text-align:right;border-bottom:1px solid var(--line)}
+.summary th:first-child,.summary td:first-child{text-align:left}
+.summary label{font-size:14px;display:flex;align-items:center;gap:5px}
+.summary input{accent-color:var(--teal);width:18px;height:18px}
+.summary caption{text-align:left;margin-bottom:5px;font-size:14px;color:var(--muted)}
+.summary .note{margin-top:14px}
+@media(max-width:420px){.orders{grid-template-columns:1fr;gap:0}.summary table{font-size:13px}.summary th,.summary td{padding:7px 1px}}
+#error{font-size:14px;color:#96301e}
+.results{background:#fbfbf3}
+.row{padding:13px 0;border-top:1px solid var(--line)}
+.row:first-child{padding-top:0;border-top:0}
+.method{font-size:15px}.outcome{font-size:14px}
+.good{color:#11665a}.bad{color:#a6381a}.tie{color:#5a625d}
+.track{display:grid;grid-template-columns:19px minmax(0,1fr) 58px;gap:8px;align-items:center;font-size:13px;margin-top:4px}
+.rail{height:9px;border-radius:4px;background:#e9e7d8;overflow:hidden}
+.fill{height:100%;background:#228477;border-radius:4px}
+.second .fill{background:#c08435}
+.score{font-size:14px;text-align:right}
+.note{padding:13px 15px;background:#e4efe4;border-left:3px solid #419278;border-radius:3px;color:#193f37;font-size:14px;margin-top:4px;overflow-wrap:anywhere}
+.note.caution{background:#f8ead5;color:#70391d;border-color:#c67b39}
+.explore{display:flex;justify-content:space-between;gap:18px;margin-top:21px;align-items:flex-start}
+details{flex:1;min-width:0;color:var(--muted);font-size:14px}
+summary{color:var(--teal);font-weight:bold;padding:9px 0}
+details p{margin-top:8px;overflow-wrap:anywhere}
+#pairs{line-height:1.8;padding:8px 0;overflow-wrap:anywhere}
+.compose{margin-top:12px}.compose textarea{display:block;margin:12px 0;font-size:14px;resize:vertical}
+.notice{font-size:13px;color:var(--muted);margin-top:6px}
+footer{font-size:13px;padding-top:17px;margin-top:22px;border-top:1px solid #baaf98;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:820px){
+ main{padding:0 17px 20px}.grid{grid-template-columns:1fr}.hero svg{display:none}.sheet{padding:17px}
+ .explore{display:grid;gap:10px;grid-template-columns:1fr}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .tabs button{padding:10px 4px;min-height:44px}.hero{padding:16px 0}footer{flex-wrap:wrap}
+}
+@media(max-width:500px){
+ .mono{display:none}.brand{font-size:14px}header a,.guide{font-size:12px}.hero p{font-size:14px}
+ h1{font-size:clamp(26px,7.5vw,36px)}.sheet{padding:14px}.line{gap:6px;flex-wrap:wrap}
+ .method,.outcome{font-size:13px}.tag{font-size:12px}.row{padding:12px 0}
+ .score{font-size:13px}.field input,.field select{padding:9px}.track{grid-template-columns:17px minmax(0,1fr) 50px}
+}
+</style>
+<main>
+<header>
+ <div class="brand"><svg width="29" height="34" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(38 16 18)"><path d="M11 3H21Q21 10 16 10T11 3ZM16 10V21"/><path fill="#edb553" d="M8 20H24Q24 30 16 34Q8 30 8 20Z"/><path d="M16 21V27"/></g></svg>算法考古局 <span class="mono">AlgoDig</span></div>
+ <a href="https://github.com/nickfast2025/AlgoDig/issues/3#issuecomment-8192618275" target="_blank" rel="noreferrer">协作邀请 #3 ↗</a>
+</header>
+<section class="hero">
+ <div><div class="tag">BM25 ／ 候选项目 · 方案讨论</div>
+ <h1>词序对了，就能搜对吗？</h1>
+ <p>同样两个结果，换三种排法。点一道题，或直接改写句子。输入只在本地计算。</p></div>
+ <svg viewBox="0 0 245 132" fill="none" stroke="#193e39" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+  <path d="M10 111H230M38 120H134M151 120H208" stroke-width="1.4" stroke="#b8ac8d"/>
+  <g transform="rotate(-9 97 59)">
+   <rect x="21" y="22" width="158" height="75" rx="6" fill="#e5bf79"/>
+   <rect x="20" y="16" width="158" height="75" rx="6" fill="#fff4d4"/>
+   <path d="M30 41H166M134 17V91" stroke-dasharray="4 4" stroke-width="1.5"/>
+   <path d="M34 30H82M145 30H165M42 63H110L99 52M110 63L99 74" stroke-linecap="round"/>
+   <circle cx="41" cy="63" r="7" fill="#edb047"/>
+  </g>
+  <g transform="rotate(8 133 72)">
+   <rect x="65" y="49" width="142" height="58" rx="7" fill="#6fae9b"/>
+   <path d="M185 50V106" stroke-dasharray="4 5" stroke-width="1.5"/>
+   <path d="M82 78H155M94 65L81 78 94 90" stroke-linecap="round"/>
+   <circle cx="155" cy="78" r="6" fill="#ffdf96"/>
+  </g>
+  <path d="M182 81L219 112Q225 118 230 110L232 106 192 70Z" fill="#e5a04a"/>
+  <circle cx="165" cy="51" r="37" fill="#f2bd60"/>
+  <circle cx="165" cy="51" r="29" fill="#f2f8e5"/>
+  <path d="M145 50H185L175 41M185 50L175 59" stroke-linecap="round" stroke-width="4"/>
+  <path d="M219 18V38M209 28H229M21 11V25M14 18H28" stroke="#b87e31" stroke-linecap="round"/>
+ </svg>
+</section>
+<nav class="tabs" id="examples" aria-label="选择一道例题"></nav>
+<div class="grid">
+ <section class="sheet">
+  <div class="line"><h2>你的题目</h2><button id="reverse" class="secondary" type="button">互换甲乙 ⇄</button></div>
+  <label class="field">搜索词 · 用空格把词分开<input id="q" maxlength="240" autocomplete="off" spellcheck="false"></label>
+  <label class="field">结果甲<input id="first" maxlength="600" autocomplete="off" spellcheck="false"></label>
+  <label class="field">结果乙<input id="second" maxlength="600" autocomplete="off" spellcheck="false"></label>
+  <div id="orders" class="orders" hidden>
+   <label class="field">甲店的商品写法<select id="leftOrder"></select></label>
+   <label class="field">乙店的商品写法<select id="rightOrder"></select></label>
+  </div>
+  <label class="field">按你的意思，哪条更合适？
+   <select id="expect"><option value="0">甲更合适</option><option value="1">乙更合适</option><option value="2">两条一样合适</option><option value="3">暂不判断</option></select>
+  </label>
+  <p class="guide" id="intent"></p>
+  <p id="error" role="alert"></p>
+ </section>
+ <section class="sheet results">
+  <div class="line"><h2>谁排在前面？</h2><small>同题同刻度 · 分数越高越靠前</small></div>
+  <div id="rankings" aria-live="polite"></div>
+  <p class="note" id="insight"></p>
+ </section>
+</div>
+<section id="summary" class="sheet summary" hidden>
+ <div class="line"><h2>同一件外套，换个写法会怎样？</h2>
+ <label><input type="checkbox" id="sameOrder">只看两店写法相同的组合</label></div>
+ <table><caption id="scope"></caption><thead><tr><th>方法</th><th>甲领先</th><th>平局</th><th>乙领先</th></tr></thead>
+ <tbody id="counts"></tbody></table>
+ <p id="takeaway" class="note" aria-live="polite"></p>
+ <p class="guide">只有甲店有货。每家店内部的两件商品用同一种写法。所有组合来自同一条自编查询，不能当作独立样本。</p>
+</section>
+<div class="explore">
+ <details id="audit">
+  <summary>查看加分的词对与计算规则</summary>
+  <div id="pairs"></div>
+  <p>这两条结果就是本题的全部文档。原版用 BM25 统计单词，查询中的同一个词只算一次。A 和 B 都在原版分数上加分。</p>
+  <p>取搜索词里每个不同的有向相邻词对，每对最多加 1 分。A 在结果里找原顺序或倒序，B 只找原顺序。上方列出命中的查询词对。只按空白分词，大小写、标点和“到”等词都保留。</p>
+  <p>参数 k₁ = 1.2，b = 0.75。分数保留三位小数，排名使用原始分数，差值不超过 10⁻⁹ 时判为平局。改动文档会改变词频统计，不同题的分数不能直接比较。</p>
+ </details>
+ <button type="button" id="draft">生成评论草稿</button>
+</div>
+<section class="sheet compose" id="compose" hidden>
+ <h2>我的反例</h2>
+ <p class="notice">输入和草稿只在本页处理，切换例题前请复制草稿。请使用自编或可以公开的内容。</p>
+ <textarea id="comment" aria-label="可编辑的评论草稿" rows="9"></textarea>
+ <div class="line"><button id="copy" type="button">复制草稿</button><span id="status" role="status"></span>
+  <a href="https://github.com/nickfast2025/AlgoDig/issues/3" target="_blank" rel="noreferrer">去 #3 讨论 ↗</a></div>
+</section>
+<footer><span>手写例题只检查规则，不计入正式成绩。尚未评测 SciFact。</span>
+ <span><a href="https://github.com/nickfast2025/AlgoDig/tree/main/sandbox/bm25-order/" target="_blank" rel="noreferrer">代码与复算 ↗</a>　<a href="https://github.com/nickfast2025/AlgoDig/blob/main/sandbox/bm25-order/PLAN.md" target="_blank" rel="noreferrer">评测计划 ↗</a></span></footer>
+<noscript>请允许浏览器运行本页的 JavaScript。</noscript>
+</main>
+<script>
+"use strict";
+const examples=[
+ {name:"01 车票方向", q:"北京 到 上海", docs:["北京 到 上海","上海 到 北京"],answer:0,
+  intent:"想从北京出发，抵达上海。",note:"两条路线的单词完全一样。A 连倒过来的词对也算，所以仍然打平。B 只给正确方向加分。"},
+ {name:"02 红色外套", q:"红色 女款 外套",docs:["外套 女款 红色 ｜ 衬衫 男款 黑色","女款 外套 黑色 ｜ 男款 衬衫 红色"],answer:0,
+  intent:"想买红色女款外套。每家店有两件商品，竖线把它们隔开。",note:"只有甲店卖红色女款外套，乙店的红色属于男款衬衫。甲店把属性倒着写，B 漏掉了两个词对，反而把乙店排在前面。"},
+ {name:"03 谁在追谁",q:"狗 追 猫",docs:["猫 追 狗 了","猫 被 狗 追"],answer:1,
+  intent:"要找狗追猫的句子，猫是被追的一方。",note:"甲说反了，但 A 给它两个反向词对都加了分。乙保留了“狗 追”，所以 B 排对了。这个例子不能证明 B 理解了被动句。"},
+ {name:"04 换种说法",q:"北京 到 上海",docs:["目的地 是 上海 出发地 是 北京","目的地 是 北京 出发地 是 上海"],answer:0,
+  intent:"要从北京去上海，两条结果都先说目的地。",note:"两条结果都没有“到”，三个方法都打平。要判断方向，还需要看哪个地名对应出发地。"}
+];
+const $=id=>document.getElementById(id);
+const words=text=>text.trim().split(/\s+/u).filter(Boolean);
+const methods=[["base","原版 · BM25"],["a","A · 挨着就加分"],["b","B · 挨着且同序才加分"]];
+function score(query,docs){
+ const q=words(query), terms=[...new Set(q)], tokenized=docs.map(words), n=docs.length;
+ const avg=tokenized.reduce((s,d)=>s+d.length,0)/n;
+ const frequencies=tokenized.map(d=>{const m=new Map(); for(const t of d)m.set(t,(m.get(t)||0)+1);return m});
+ const idf=new Map(terms.map(t=>{const df=frequencies.filter(f=>f.has(t)).length;return [t,Math.log1p((n-df+.5)/(df+.5))]}));
+ const pairs=seq=>seq.slice(1).map((v,i)=>[seq[i],v]);
+ const unique=[...new Map(pairs(q).map(p=>[JSON.stringify(p),p])).values()];
+ return tokenized.map((d,i)=>{
+   const norm=1.2*(.25+.75*d.length/avg);
+   let base=0;
+   for(const t of terms){const tf=frequencies[i].get(t)||0;base+=idf.get(t)*tf*2.2/(tf+norm)}
+   const found=new Set(pairs(d).map(p=>JSON.stringify(p)));
+   const direct=p=>found.has(JSON.stringify(p));
+   const a_pairs=unique.filter(p=>direct(p)||direct([p[1],p[0]])), b_pairs=unique.filter(direct);
+   return {base,a:base+a_pairs.length,b:base+b_pairs.length,a_pairs,b_pairs};
+ });
+}
+const fields=[$("q"),$("first"),$("second")];
+const label=["甲","乙","平局","暂不判断"];
+const who=(rows,k)=>Math.abs(rows[0][k]-rows[1][k])<=1e-9?2:Number(rows[1][k]>rows[0][k]);
+let selected=-1, rows=[];
+const orders=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+const fieldsByShop=[[["红色","女款","外套"],["黑色","男款","衬衫"]],[["黑色","女款","外套"],["红色","男款","衬衫"]]];
+function shelf(which,i){
+ return fieldsByShop[which].map(item=>orders[i].map(k=>item[k]).join(" ")).join(" ｜ ");
+}
+function summarize(){
+ const same=$("sameOrder").checked;
+ const totals=methods.map(()=>[0,0,0]);
+ for(let i=0;i<6;i++)for(let j=0;j<6;j++){
+  if(same&&i!==j)continue;
+  const result=score(examples[1].q,[shelf(0,i),shelf(1,j)]);
+  methods.forEach(([key],m)=>totals[m][who(result,key)]++);
+ }
+ $("counts").replaceChildren();
+ $("scope").textContent=same?"6 种相同写法":"每店 6 种写法，共 36 种组合";
+ totals.forEach((counts,i)=>{
+  const tr=add($("counts"),"tr");add(tr,"td","",["原版 BM25","A · 只看相邻","B · 还看顺序"][i]);
+  for(const k of [0,2,1])add(tr,"td",k===0?"good":k===1&&counts[k]?"bad":"",counts[k]);
+ });
+ $("takeaway").textContent=same?"如果两家店遵守相同的写法，B 没有把缺货店排在前面，但正确领先从 4 次降到了 2 次。":"6 次错排都发生在两家店写法不同的时候。勾选上方选项，只看写法相同的情况。";
+}
+$("sameOrder").onchange=summarize;
+for(const id of ["leftOrder","rightOrder"]){
+ orders.forEach((order,i)=>add($(id),"option","",order.map(k=>["颜色","款式","品类"][k]).join(" / ")).value=i);
+ $(id).onchange=()=>{
+  $("first").value=shelf(0,Number($("leftOrder").value));
+  $("second").value=shelf(1,Number($("rightOrder").value));
+  render();
+ };
+}
+function add(parent,tag,cls,text){
+ const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;parent.append(e);return e;
+}
+function render(){
+ const [query,...docs]=fields.map(f=>f.value.trim()), expected=Number($("expect").value);
+ const ex=examples[selected];
+ $("orders").hidden=selected!==1;
+ $("summary").hidden=selected!==1;
+ if(selected===1)summarize();
+ $("intent").textContent=ex?ex.intent:"自编题目。你的判断只用来核对排名，不参与打分。";
+ [...$("examples").children].forEach((btn,i)=>btn.setAttribute("aria-pressed",String(i===selected)));
+ $("compose").hidden=true;$("status").textContent="";
+ const empty=!query||docs.some(d=>!d);
+ $("error").textContent=empty?"请填好搜索词和两条结果。":"";
+ $("draft").disabled=empty;$("pairs").replaceChildren();$("rankings").replaceChildren();
+ $("insight").hidden=empty;
+ if(empty){rows=[];return}
+ rows=score(query,docs);
+ const max=Math.max(.00001,...rows.flatMap(r=>[r.base,r.a,r.b]));
+ for(const [key,name] of methods){
+  const row=add($("rankings"),"div","row"), line=add(row,"div","line");
+  const win=who(rows,key), tied=win===2, ok=win===expected;
+  const status=expected===3?"":ok?" · 符合预期":tied?"":" · 与预期不符";
+  add(line,"strong","method",name);
+  add(line,"strong","outcome "+(expected===3?"":ok?"good":tied?"tie":"bad"),(tied?"平局":label[win]+"领先")+status);
+  rows.forEach((item,i)=>{
+   const t=add(row,"div","track"+(i?" second":""));add(t,"span","",label[i]);
+   const track=add(t,"div","rail");track.setAttribute("aria-hidden","true");
+   add(track,"div","fill").style.width=(100*item[key]/max)+"%";
+   add(t,"span","score",item[key].toFixed(3));
+  });
+  if(key!=="base"){
+   const fmt=xs=>xs.map(p=>"「"+p.join(" ")+"」").join("、")||"无";
+   add($("pairs"),"p","",name+"　甲 "+fmt(rows[0][key+"_pairs"])+"　乙 "+fmt(rows[1][key+"_pairs"]));
+  }
+ }
+ const a=who(rows,"a"),b=who(rows,"b");
+ const msg=words(query).length<2?"搜索词只有一个词，无法形成词对。可用空格把词分开。":
+   (a===b?"这道题里，增加顺序限制没有改变 A 的排名。":"加上顺序限制后，A 的排名发生了变化。")+
+   "甲少得 "+(rows[0].a_pairs.length-rows[0].b_pairs.length)+" 分，乙少得 "+(rows[1].a_pairs.length-rows[1].b_pairs.length)+" 分。";
+ $("insight").className="note"+(expected<3&&b!==expected?" caution":"");
+ const original=ex&&docs.every((d,i)=>d===ex.docs[i]);
+ $("insight").textContent=original&&expected===ex.answer?ex.note:msg;
+}
+function choose(i){
+ selected=i;const e=examples[i];
+ if(i===1){$("leftOrder").value=5;$("rightOrder").value=3;$("sameOrder").checked=false}
+ [e.q,...e.docs].forEach((v,j)=>fields[j].value=v);$("expect").value=e.answer;render();
+}
+const links=["route","coat","chase","rewrite"];
+examples.forEach((e,i)=>{const t=add($("examples"),"button","",e.name);t.type="button";t.onclick=()=>{choose(i);if(location.hash!=="#"+links[i])location.hash=links[i]}});
+fields.forEach(f=>f.oninput=()=>{if(selected!==-1)$("expect").value="3";selected=-1;render()});
+$("expect").onchange=render;
+$("reverse").onclick=()=>{
+ const a=$("first"),b=$("second");[a.value,b.value]=[b.value,a.value];
+ const x=Number($("expect").value);if(x<2)$("expect").value=1-x;
+ selected=-1;render();
+};
+$("draft").onclick=()=>{
+ if(!rows.length)return;
+ const answer=Number($("expect").value);
+ const lines=["我的 BM25 例题（按空格分词）","",...fields.map((f,i)=>["搜索词　","甲　","乙　"][i]+f.value.trim()),
+  "我的预期　"+["甲更合适","乙更合适","两条一样合适","暂不判断"][answer],
+  "我的理由　"+(examples[selected]&&examples[selected].answer===answer?examples[selected].intent:"（请补充）"),"",
+  ...methods.map(([k,n])=>n+"　"+(who(rows,k)===2?"平局":label[who(rows,k)]+"领先")+"（甲 "+rows[0][k].toFixed(3)+"，乙 "+rows[1][k].toFixed(3)+"）")];
+ $("comment").value=lines.join("\n");$("compose").hidden=false;$("comment").focus();
+};
+$("copy").onclick=async()=>{
+ try{await navigator.clipboard.writeText($("comment").value);$("status").textContent="已复制，尚未发布"}
+ catch{$("comment").select();$("status").textContent="已选中，请手动复制"}
+};
+function showLinkedExample(){
+ const i=links.indexOf(location.hash.slice(1));
+ choose(i<0?0:i);
+}
+window.addEventListener("hashchange",()=>{if(selected!==links.indexOf(location.hash.slice(1)))showLinkedExample()});
+showLinkedExample();
+</script>
+</html>

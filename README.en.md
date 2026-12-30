@@ -62,7 +62,9 @@ The dashed café card belongs to Fisher Words. We plan to test speech recorded o
 
 ## Candidate projects
 
-[HOG for image recognition](https://github.com/nickfast2025/AlgoDig/issues/2) and [BM25 for text retrieval](https://github.com/nickfast2025/AlgoDig/issues/3) are separate proposals. The [sigmoid lookup experiment](sandbox/) is an independent sandbox study.
+[HOG for image recognition](https://github.com/nickfast2025/AlgoDig/issues/2) and [BM25 for text retrieval](sandbox/bm25-order/) are separate proposals. The [sigmoid lookup experiment](sandbox/) is an independent sandbox study.
+
+**BM25 design review** · [Try the red coat example](https://nickfast2025.github.io/AlgoDig/bm25-order/#coat) or [share a counterexample](https://github.com/nickfast2025/AlgoDig/issues/3). The 36 store layouts use a single hand-written query. The proposed SciFact evaluation has not run.
 
 ## Join in
 

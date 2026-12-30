@@ -36,7 +36,7 @@
 
 1. **Fisher 的增益来自哪里？** 保留每段长度、窗口重叠、权重和总维度，在所有音频上应用同一个预先固定的时间索引置换，再按窗口汇聚已有帧贡献。对比整词、随机分组、连续分段。多次置换报告分布。原有 15 组已看过结果，用它们做探索，另找留出任务做确认。
 2. **衣服的位置变了怎么办？** 在 [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist) 上比较 HOG + 线性分类器、允许局部位移的 HOG 和小 CNN。三者使用相同训练增强。把干净图像和固定平移后的成绩分开报，先锁定边缘填充值及平移幅度。
-3. **词挨在一起更重要吗？** 先用 [BEIR](https://github.com/beir-cellar/beir) 的 SciFact 做探索。比较 BM25、增加词距项的 BM25 和一个冻结的向量检索器。固定语料、分词和候选范围，报告 nDCG@10、索引大小与检索耗时，并披露预训练可能覆盖的评测数据。
+3. **词序对了就更准吗？** [在线出一道题](https://nickfast2025.github.io/AlgoDig/bm25-order/#coat)，或独立复算 [BM25 商品反例](sandbox/bm25-order/)。请在 [#3](https://github.com/nickfast2025/AlgoDig/issues/3) 里留言。正式评测还在[讨论方案](sandbox/bm25-order/PLAN.md)，尤其欢迎审查相邻词的对照和加分权重。
 
 ## 如果你准备开挖
 
@@ -56,6 +56,7 @@ python sandbox/adaptive-noise/summary.py
 python sandbox/cpu-cost/summary.py
 python projects/fisher-cpp/summary.py
 python sandbox/sigmoid.py
+python -m unittest discover -s sandbox/bm25-order -v
 python -m pip install ./projects/fisher-words
 python -m unittest discover -s projects/fisher-words -v
 fisher-words demo
