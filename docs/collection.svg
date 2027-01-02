@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 520" width="1120" height="520" role="img" aria-labelledby="title desc">
-<title id="title">算法考古局 · 项目 001 · Fisher Words</title>
-<desc id="desc">左侧是 Fisher Words 的七项进展和待验证的咖啡馆现场录音。右侧是 HOG 和 BM25 两个独立候选项目。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 710" width="1120" height="710" role="img" aria-labelledby="title desc">
+<title id="title">算法考古局 · Fisher Words 与机械手番外</title>
+<desc id="desc">左侧是 Fisher Words 的七项进展和待验证的咖啡馆现场录音。右侧是 HOG 和 BM25 两个独立候选项目。下方是机械手拧魔方的金手套。</desc>
 <defs id="artifacts">
  <linearGradient id="jade" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#d7f1b1"/><stop offset=".42" stop-color="#5fc299"/><stop offset="1" stop-color="#146454"/></linearGradient>
  <linearGradient id="gold" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fff2aa"/><stop offset=".45" stop-color="#f6c14d"/><stop offset="1" stop-color="#be7016"/></linearGradient>
@@ -60,6 +60,42 @@
   <path d="M6 14Q22 20 38 14Q35 22 22 22T6 14Z" fill="#b76b17"/>
   <path d="M10 18Q12 6 22 6T34 18Q22 25 10 18Z" fill="url(#gold)"/>
   <path d="M15 13Q18 9 22 9M12 28Q16 32 21 32" stroke="#fff6b9" stroke-linecap="round" stroke-width="2.3" fill="none"/>
+ </g>
+ <linearGradient id="gauntlet" x2=".85" y2=".5"><stop stop-color="#ffe49a"/><stop offset=".38" stop-color="#ffbf45"/><stop offset=".8" stop-color="#b36220"/><stop offset="1" stop-color="#f0b446"/></linearGradient>
+ <linearGradient id="plate" x2=".3" y2="1"><stop stop-color="#fff3b3"/><stop offset=".48" stop-color="#f8c153"/><stop offset="1" stop-color="#dc7d25"/></linearGradient>
+ <g id="snap" stroke="#4e2c22" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+  <g fill="url(#gauntlet)">
+   <path d="M45 113L40 88 25 74 17 52Q13 43 19 40Q25 36 30 44L42 58 54 56 52 39 62 12Q66 4 72 7Q77 9 75 16L67 42 74 58 88 57 100 71Q101 87 84 103L82 118Z"/>
+   <path d="M39 65L35 48 36 23Q36 16 43 16Q49 16 50 25L51 45 60 58Z"/>
+   <path d="M35 30L36 21Q39 13 47 18L51 28 44 33Z" fill="url(#plate)"/>
+   <path d="M53 33L58 21 71 25 68 38 60 39ZM59 18L63 10Q68 2 75 10L73 21Z" fill="url(#plate)"/>
+   <path d="M20 58L16 47Q15 40 23 40L34 53Z" fill="url(#plate)"/>
+   <path d="M72 65L75 44Q77 39 85 41L94 54 90 67Z"/>
+   <path d="M86 66L91 54Q95 49 101 54L107 67 100 81Z"/>
+   <path d="M29 75L18 66 8 49Q6 44 10 40L29 33Q35 31 38 36L38 43 23 50 45 63Z" fill="url(#plate)"/>
+   <path d="M22 36L31 33Q39 32 38 43L27 48ZM12 54L23 49 33 59 21 65Z"/>
+   <path d="M32 67L43 51 64 48 84 54 101 68 96 81 83 101 45 96Z" fill="url(#plate)"/>
+   <path d="M42 71L46 62 64 56 89 68 92 77 79 94 55 91Z" fill="#9b5828"/>
+   <path d="M36 87L54 95 74 98 88 94 87 105 78 111 50 106 36 98Z"/>
+   <path d="M37 98L52 104 75 108 87 104 90 118 77 125 45 120 30 112Z" fill="url(#plate)"/>
+  </g>
+  <path d="M41 47L48 46M55 44L67 42M23 66L26 72M79 47L85 54M95 59L100 66M46 108L43 116M78 112L79 121M54 111L70 114" fill="none"/>
+  <path d="M36 91L51 99 72 103M34 110L45 115M54 117L73 120M45 54L56 51M61 29L65 29M65 16L68 10" fill="none" stroke="#ffed9c"/>
+  <g stroke-width="2.6" fill="#754328">
+   <path d="M53 80L61 65 77 66 84 80 75 94 59 92Z" stroke="#64371d" fill="#f6bd48"/>
+   <path d="M59 79L64 70 74 71 78 80 71 89 63 87Z" fill="#45e69b"/>
+   <circle cx="32" cy="64" r="6.8" fill="#ff7732"/><circle cx="46" cy="55" r="7" fill="#31bfff"/>
+   <circle cx="63" cy="52" r="7.6" fill="#ff4859"/><circle cx="81" cy="57" r="7" fill="#c593ff"/><circle cx="96" cy="68" r="6.5" fill="#ffe241"/>
+  </g>
+  <path d="M30 62L32 61M43 54L46 52M60 51L63 49M78 56L80 54M94 66L96 65M64 78L67 74" stroke="#fffee4" stroke-width="2.6"/>
+  <g stroke="#ffe197" fill="none" stroke-width="2.8">
+   <path d="M28 22L23 11M18 28L6 24M18 17L13 11"/>
+  </g>
+  <path d="M19 4Q20 11 26 12Q20 13 19 19Q18 13 12 12Q18 11 19 4" fill="#fff8d7" stroke="none"/>
+  <g transform="translate(95 6) rotate(12)" stroke="#11272c" stroke-width="2">
+   <path d="M0 10L18 1 36 10 18 20Z" fill="#fff5ce"/><path d="M0 10L18 20V41L0 31Z" fill="#29c9a0"/><path d="M36 10L18 20V41L36 31Z" fill="#ff7150"/>
+   <path d="M9 36V15L27 6M27 36V15L9 6M0 20L18 31 36 20" fill="none"/>
+  </g>
  </g>
 </defs>
 <defs>
@@ -189,5 +225,19 @@
 <text x="101" y="122" font-size="17" font-weight="bold" fill="#edcb83">文本检索</text>
 <text x="101" y="150" font-size="27" font-weight="bold" fill="#f9f3df">BM25</text>
 <text x="101" y="176" font-size="17" fill="#c2d5c7">方案讨论 · 可试用</text>
+</g>
+<g transform="translate(0 534)">
+<rect width="1120" height="176" rx="20" fill="#14243a"/>
+<rect x="10" y="10" width="1100" height="156" rx="13" stroke="#96784b" stroke-width="1.5" fill="none"/>
+<use xlink:href="#snap" transform="translate(35 18) scale(1.1)"/>
+<g fill="#ffdf90"><circle cx="32" cy="92" r="2"/><circle cx="178" cy="119" r="2.5"/><circle cx="183" cy="60" r="1.5"/></g>
+<g text-anchor="start" font-weight="bold">
+<text x="215" y="49" font-size="21" fill="#f5c770">番外 ／ 金手套 · AlgoDig Robotics</text>
+<text x="214" y="94" font-size="32" fill="#fff9e9">他打个响指，神经网络宇宙少了一半。</text>
+<text x="215" y="136" font-size="27" fill="#afdfd3">我们拧魔方，连剩下那一半也没用上。</text>
+</g>
+<path d="M856 33V143" stroke="#43546b" stroke-width="2"/>
+<text x="981" y="68" fill="#f5c770" font-size="21" font-weight="bold">传统算法挑战</text>
+<text x="981" y="111" fill="#fff9e9" font-weight="bold" font-size="29">单手拧魔方</text>
 </g>
 </g></svg>

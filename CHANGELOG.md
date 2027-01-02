@@ -1,5 +1,9 @@
 # 算法考古局 · 入藏记录
 
+## 未发布 · 金手套
+
+[AlgoDig Robotics](https://github.com/nickfast2025/algodig-robotics/blob/main/README.zh-CN.md) 作为机器人番外加入图鉴。金手套和二阶魔方一起出现在中英文图鉴中。第一项对照用传统算法在 MuJoCo 中试出三个手势，完成二阶魔方的最后一拧。[看对照](https://github.com/nickfast2025/algodig-robotics/blob/main/runs/one-mm-zh.mp4) · [读实验数据](https://github.com/nickfast2025/algodig-robotics/tree/main/runs)。Fisher Words 仍为七项进展。
+
 ## [v0.2.0](https://github.com/nickfast2025/AlgoDig/releases/tag/v0.2.0)　Fisher Words 离线识别器
 
 **项目 001 · Fisher Words** 从第一份研究报告到一款能双击运行的工具，共七铲。图鉴中，咖啡馆现场录音是本项目的后续方向，HOG 和 BM25 属于另列的候选项目。每件藏品都有实验记录。实物表示已经做过对照，虚线保留给还在等待验证的想法。藏品的材质不表示成绩排名。

@@ -4,9 +4,15 @@
 
 What information did a classic algorithm discard? Restore one piece, give a capable baseline the same advantage and report where the idea breaks. Each dig pairs a research question with a tool you can use.
 
+[![Seven Fisher Words finds, two candidate projects, and the Golden Glove. One snap wiped out half the neural nets in the universe. Our hand didn’t need the other half either.](docs/collection.en.svg)](https://github.com/nickfast2025/algodig-robotics)
+
+## 🧤 [The Golden Glove · AlgoDig Robotics](https://github.com/nickfast2025/algodig-robotics)
+
+[Jiayi Weng’s pen-spinning challenge](https://trinkle23897.github.io/beating-neural-nets/) inspired us to try a 2×2 cube. AI helped write the code. A search algorithm picked three finger poses in simulation. With the cube 1 mm off center, the first set turned the layer 7.67° and the revised set turned it 90.87°. [Watch the last turn in 21 seconds](https://github.com/nickfast2025/algodig-robotics/blob/main/runs/one-mm-en.mp4).
+
 ## Project 001 · Fisher Words
 
-All seven finds in the [illustrated collection](docs/collection.svg) belong to this one speech project. They trace the original study and six follow-ups through to an offline Windows digit recognizer.
+The seven numbered finds in the [illustrated collection](docs/collection.en.svg) belong to this speech project. They trace the original study and six follow-ups through to an offline Windows digit recognizer.
 
 Classify isolated WAVs on CPU, with no neural network or pretrained weights. In a Python 3.11 environment, from the repository root:
 

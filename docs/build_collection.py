@@ -24,6 +24,58 @@ CANDIDATES = [
 ]
 
 
+ENGLISH = {
+    "算法考古局 · Fisher Words 与机械手番外": "AlgoDig · Fisher Words and the Golden Glove",
+    "左侧是 Fisher Words 的七项进展和待验证的咖啡馆现场录音。右侧是 HOG 和 BM25 两个独立候选项目。下方是机械手拧魔方的金手套。":
+        "Seven Fisher Words results, one field test to try and two candidate projects. Below, a robot hand turns a 2×2 cube.",
+    "项目 001": "Dig 001",
+    "孤立词识别": "Word recognition",
+    "独立候选项目": "Candidates",
+    "玉璧": "Jade disk", "三个时间窗": "Three windows", "净少错 543 条": "543 fewer errors",
+    "竹简": "Bamboo slips", "打乱顺序": "Shuffle test", "连续分段更准": "Order helps",
+    "铜铃": "Bronze bell", "白噪声训练": "Noise training", "15 dB 下 86.96%": "86.96% at 15 dB",
+    "瓷杯": "Porcelain cup", "咖啡馆与路口": "Street & café", "主测试未通过": "Main test failed",
+    "罗盘": "Compass", "自动选择模型": "Model choice",
+    "金块": "Gold bar", "CPU 部署": "On CPU", "中位 1.07 毫秒": "Median 1.07 ms",
+    "元宝": "Gold ingot", "C++ 离线识别": "Offline C++", "中位 0.33 毫秒": "Median 0.33 ms",
+    "本项目待验证": "To test", "咖啡馆现场": "At the café", "现场录音也有效吗？": "Real recordings?",
+    "图像识别": "Vision", "图像平移两像素": "Shift by 2 pixels",
+    "文本检索": "Search", "方案讨论 · 可试用": "Try the demo",
+    "番外 ／ 金手套 · AlgoDig Robotics": "The Golden Glove  /  AlgoDig Robotics",
+    "他打个响指，神经网络宇宙少了一半。": "One snap. Half the neural nets in the universe, gone.",
+    "我们拧魔方，连剩下那一半也没用上。": "Our hand didn’t need the other half either.",
+    "传统算法挑战": "Classic algorithms", "单手拧魔方": "One hand, one cube",
+}
+
+
+def english(image):
+    labels = {**ENGLISH, f"{len(FINDS)} 项进展 · {len(FOLLOW_UPS)} 项待验证":
+              f"{len(FINDS)} finds · {len(FOLLOW_UPS)} to test"}
+
+    def translate(match):
+        tag, text = match.groups()
+        if re.search(r"[\u4e00-\u9fff]", text):
+            label = labels[text]
+            if text.startswith("他打个响指"):
+                tag = tag.replace('font-size="32"', 'font-size="24"')
+            elif text.startswith("我们拧魔方"):
+                tag = tag.replace('font-size="27"', 'font-size="23"')
+            elif text == "单手拧魔方":
+                tag = tag.replace('font-size="29"', 'font-size="21"')
+            elif text == "传统算法挑战":
+                tag = tag.replace('font-size="21"', 'font-size="19"')
+            elif text == "三个时间窗":
+                tag = tag.replace('font-size="23"', 'font-size="21"')
+            return tag + escape(label)
+        return tag + text
+
+    result = re.sub(r'(<(?:title|desc|text)\b[^>]*>)([^<]*)', translate, image)
+    result = result.replace("PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif",
+                            "Arial,Helvetica,sans-serif")
+    ElementTree.fromstring(result)
+    return result
+
+
 def build():
     html = (HERE / "treasures.html").read_text(encoding="utf-8")
     defs = re.search(r'<defs id="artifacts">.+?</defs>', html, re.S).group()
@@ -35,20 +87,21 @@ def build():
     assert set(slots) == {x[0] for x in FOLLOW_UPS + CANDIDATES}
     assert len(re.findall(r'<g id="item\d+"', defs)) == len(FINDS)
     rows = max((len(FINDS) + len(FOLLOW_UPS) + 3) // 4, len(CANDIDATES))
-    height = 98 + 211 * rows
+    case_height = 98 + 211 * rows
+    height = case_height + 190
     out = [f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 {height}" width="1120" height="{height}" role="img" aria-labelledby="title desc">
-<title id="title">算法考古局 · 项目 001 · Fisher Words</title>
-<desc id="desc">左侧是 Fisher Words 的七项进展和待验证的咖啡馆现场录音。右侧是 HOG 和 BM25 两个独立候选项目。</desc>
+<title id="title">算法考古局 · Fisher Words 与机械手番外</title>
+<desc id="desc">左侧是 Fisher Words 的七项进展和待验证的咖啡馆现场录音。右侧是 HOG 和 BM25 两个独立候选项目。下方是机械手拧魔方的金手套。</desc>
 {defs}
 <defs>
  <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff9e8"/><stop offset="1" stop-color="#f2e6c9"/></linearGradient>
  <linearGradient id="case" x2=".25" y2="1"><stop stop-color="#234c48"/><stop offset="1" stop-color="#112f30"/></linearGradient>
  <g id="sparkle" fill="#c58424"><path d="M0 -9Q1 0 7 0Q0 1 0 9Q-1 0 -7 0Q-1 -1 0 -9"/></g>
 </defs>
-<rect width="876" height="{height}" rx="21" fill="url(#case)"/>
-<rect x="10" y="10" width="856" height="{height-20}" rx="13" stroke="#b69958" stroke-width="1.5" fill="none"/>
-<rect x="890" width="230" height="{height}" rx="21" fill="#303c49"/>
-<rect x="899" y="10" width="212" height="{height-20}" rx="13" stroke="#92a1ad" stroke-width="1.5" fill="none"/>
+<rect width="876" height="{case_height}" rx="21" fill="url(#case)"/>
+<rect x="10" y="10" width="856" height="{case_height-20}" rx="13" stroke="#b69958" stroke-width="1.5" fill="none"/>
+<rect x="890" width="230" height="{case_height}" rx="21" fill="#303c49"/>
+<rect x="899" y="10" width="212" height="{case_height-20}" rx="13" stroke="#92a1ad" stroke-width="1.5" fill="none"/>
 <g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" text-anchor="middle">
 <rect x="24" y="25" width="125" height="40" rx="6" fill="#f7cb78"/>
 <text x="86" y="53" font-weight="bold" font-size="23" fill="#173d38">项目 001</text>
@@ -82,6 +135,20 @@ def build():
 <text x="101" y="150" font-size="{27 if candidate else 23}" font-weight="bold" fill="{c2}">{escape(label)}</text>
 <text x="101" y="176" font-size="17" fill="{c3}">{escape(result)}</text>
 </g>''')
+    out.append(f"""<g transform="translate(0 {case_height+14})">
+<rect width="1120" height="176" rx="20" fill="#14243a"/>
+<rect x="10" y="10" width="1100" height="156" rx="13" stroke="#96784b" stroke-width="1.5" fill="none"/>
+<use xlink:href="#snap" transform="translate(35 18) scale(1.1)"/>
+<g fill="#ffdf90"><circle cx="32" cy="92" r="2"/><circle cx="178" cy="119" r="2.5"/><circle cx="183" cy="60" r="1.5"/></g>
+<g text-anchor="start" font-weight="bold">
+<text x="215" y="49" font-size="21" fill="#f5c770">番外 ／ 金手套 · AlgoDig Robotics</text>
+<text x="214" y="94" font-size="32" fill="#fff9e9">他打个响指，神经网络宇宙少了一半。</text>
+<text x="215" y="136" font-size="27" fill="#afdfd3">我们拧魔方，连剩下那一半也没用上。</text>
+</g>
+<path d="M856 33V143" stroke="#43546b" stroke-width="2"/>
+<text x="981" y="68" fill="#f5c770" font-size="21" font-weight="bold">传统算法挑战</text>
+<text x="981" y="111" fill="#fff9e9" font-weight="bold" font-size="29">单手拧魔方</text>
+</g>""")
     out.append("</g></svg>\n")
     result = "\n".join(out)
     ElementTree.fromstring(result)
@@ -91,10 +158,12 @@ def build():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
-    path = HERE / "collection.svg"
-    image = build()
-    if parser.parse_args().check:
-        if path.read_text(encoding="utf-8") != image:
-            raise SystemExit("Run python docs/build_collection.py and commit collection.svg")
-    else:
-        path.write_bytes(image.encode("utf-8"))
+    check = parser.parse_args().check
+    original = build()
+    for name, image in (("collection.svg", original), ("collection.en.svg", english(original))):
+        path = HERE / name
+        if check:
+            if path.read_text(encoding="utf-8") != image:
+                raise SystemExit(f"Run python docs/build_collection.py and commit {name}")
+        else:
+            path.write_bytes(image.encode("utf-8"))
