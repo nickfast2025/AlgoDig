@@ -107,6 +107,17 @@ footer{border-top:1px solid var(--line);margin-top:29px;padding-top:14px;color:v
 .robot a{font-size:15px;text-underline-offset:4px;font-weight:bold;color:#8fe3cd}
 .robot a+a{margin-left:18px}
 @media(max-width:650px){.robot{display:block;padding:18px 16px}.robot svg{width:86px;display:block;margin:0 auto 10px}.robot h2{font-size:clamp(14px,4vw,19px)}.robot p,.robot a{font-size:14px}}
+
+#five-turns{margin:0 auto 28px;scroll-margin-top:12px;border-radius:15px;padding:clamp(12px,2vw,22px);background:#10181e;color:#fff9e9}
+#five-turns h2{margin:0;font:700 clamp(18px,3vw,26px)/1.4 system-ui,sans-serif}
+#five-turns .track{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+#five-turns a{font-size:14px;color:#8fe3cd;text-underline-offset:4px}
+#five-turns video{display:block;aspect-ratio:16/9;width:min(100%,800px,110vh);height:auto;margin:12px auto;background:#10181e}
+#five-turns p{color:#c3d4d7;font-size:14px;margin:10px 0 0}
+#five-turns .chapters:not([hidden]){display:flex;flex-wrap:wrap;gap:8px}
+#five-turns button{background:#283a44;font-size:14px;padding:5px 12px;border-radius:6px}
+#five-turns button:hover,#five-turns button[aria-current=true]{background:#8fe3cd;color:#10181e}
+#five-turns button:focus-visible{outline-color:#fed47c}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs id="artifacts">
@@ -265,7 +276,26 @@ footer{border-top:1px solid var(--line);margin-top:29px;padding-top:14px;color:v
  <div><div class="tag">番外 ／ 金手套 · AlgoDig Robotics</div>
  <h2>他打个响指，神经网络宇宙少了一半。<br>我们拧魔方，连剩下那一半也没用上。</h2>
  <p>翁家翌让机械手转笔，我们把笔换成二阶魔方。传统算法选好手势，仿真里一只手连拧五步，6.69 秒复原。换 12 个起点照做，没一次拧完。</p>
- <a href="https://github.com/nickfast2025/algodig-robotics/blob/main/five/five-zh.mp4" target="_blank" rel="noreferrer">看五步慢放 ↗</a><a href="https://github.com/nickfast2025/algodig-robotics/blob/main/README.zh-CN.md" target="_blank" rel="noreferrer">看实验和代码 ↗</a></div>
+ <a href="#five-turns">看五步慢放 ↓</a><a href="https://github.com/nickfast2025/algodig-robotics/blob/main/README.zh-CN.md" target="_blank" rel="noreferrer">看实验和代码 ↗</a></div>
+</section>
+<section id="five-turns" aria-labelledby="five-title">
+ <div class="track">
+  <h2 id="five-title">一只手，五步拧回二阶魔方</h2>
+  <a href="five-lite.mp4" download="five-lite.mp4">下载 MP4 · 651 KB ↓</a>
+ </div>
+ <video id="five-video" controls playsinline preload="metadata" width="800" height="450" muted aria-label="23 秒无声慢放。左侧是机械手，右侧显示六个面的颜色">
+  <source src="five-lite.mp4" type="video/mp4">
+  <a href="five-lite.mp4" download>下载视频</a>
+ </video>
+ <div class="chapters" role="group" aria-label="从指定动作开始播放" hidden>
+  <button type="button" data-at="0">① 上层</button>
+  <button type="button" data-at="6.4">② 右层</button>
+  <button type="button" data-at="9.60">③ 前层</button>
+  <button type="button" data-at="12.87">④ 上层</button>
+  <button type="button" data-at="17.34">⑤ 右层</button>
+ </div>
+ <p>点上面的数字，跳到任意一拧。留意第四拧的小指，换了托法，第五拧也得换个手势。</p>
+ <p id="five-fallback" hidden>视频加载失败。可以试试上方下载，或<a href="https://github.com/nickfast2025/algodig-robotics/blob/main/five/README.md">查看六张分解图和实验记录</a>。</p>
 </section>
 <aside class="future">
  <section class="followup">
@@ -377,5 +407,29 @@ $("copy").onclick=async()=>{
  timer=setTimeout(()=>$("copy").textContent="复制命令",1800);
 };
 show(entries.length-1);
+</script>
+<script>
+{
+ const player=document.getElementById("five-video");
+ const chapters=document.querySelector("#five-turns .chapters");
+ const buttons=[...chapters.querySelectorAll("button")];
+ const fallback=document.getElementById("five-fallback");
+ const update=()=>{
+  const active=buttons.filter(b=>Number(b.dataset.at)<=player.currentTime).pop();
+  for(const b of buttons)b.setAttribute("aria-current",String(b===active));
+ };
+ const failed=()=>{fallback.hidden=false;chapters.hidden=true};
+ player.addEventListener("error",failed);
+ player.querySelector("source").addEventListener("error",failed);
+ if(player.error)failed();
+ player.addEventListener("loadedmetadata",()=>{fallback.hidden=true;chapters.hidden=false});
+ player.addEventListener("timeupdate",update);
+ for(const b of buttons)b.onclick=()=>{
+  player.currentTime=Number(b.dataset.at);
+  player.play().catch(err=>{if(err.name==="NotSupportedError")failed()});
+ };
+ chapters.hidden=player.readyState<1;
+ update();
+}
 </script>
 </html>

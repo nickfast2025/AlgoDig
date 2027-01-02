@@ -14,7 +14,7 @@
 
 [![项目 001 Fisher Words 的七项进展与一项待验证的现场录音实验。右侧是 HOG 和 BM25，下方是金手套与机械手拧魔方实验](docs/collection.svg)](https://nickfast2025.github.io/AlgoDig/treasures.html)
 
-**[🧤 金手套 · 一只手，五步拧回二阶魔方](https://github.com/nickfast2025/algodig-robotics/blob/main/README.zh-CN.md)**　[看 23 秒慢放](https://github.com/nickfast2025/algodig-robotics/blob/main/five/five-zh.mp4) · [看第一版的最后一拧](https://github.com/nickfast2025/algodig-robotics/blob/main/runs/one-mm-zh.mp4)
+**[🧤 金手套 · 一只手，五步拧回二阶魔方](https://github.com/nickfast2025/algodig-robotics/blob/main/README.zh-CN.md)**　[看 23 秒慢放](https://nickfast2025.github.io/AlgoDig/treasures.html?v=five#five-turns) · [看第一版的最后一拧](https://github.com/nickfast2025/algodig-robotics/blob/main/runs/one-mm-zh.mp4)
 
 [翁家翌让机械手转笔](https://trinkle23897.github.io/beating-neural-nets/)，我们把笔换成魔方。AI 帮忙写代码，传统算法提前挑手势。仿真里，一只手用 **6.69 秒** 连拧五步，六面同色。换 12 个起点照做，一次也没拧完。[只改了小指，下一拧怎么就转不动了？](https://github.com/nickfast2025/algodig-robotics/blob/main/five/README.md)
 

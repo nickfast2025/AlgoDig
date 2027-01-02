@@ -10,7 +10,7 @@ What information did a classic algorithm discard? Restore one piece, give a capa
 
 [Jiayi Weng’s pen-spinning challenge](https://trinkle23897.github.io/beating-neural-nets/) inspired us to try a 2×2 cube. One simulated hand solved a specific five-turn scramble in **6.69 seconds**. AI helped write the code. A classical search algorithm picked the finger motions offline. The same moves failed on all 12 shifted starts.
 
-[Watch the five turns (23 seconds, Chinese captions)](https://github.com/nickfast2025/algodig-robotics/blob/main/five/five-zh.mp4) · [Reproduce the experiment](https://github.com/nickfast2025/algodig-robotics/blob/main/five/README.md#reproduce) · [Our first single turn](https://github.com/nickfast2025/algodig-robotics/blob/main/runs/one-mm-en.mp4)
+[Watch the five turns (23 seconds, Chinese captions)](https://nickfast2025.github.io/AlgoDig/treasures.html?v=five#five-turns) · [Reproduce the experiment](https://github.com/nickfast2025/algodig-robotics/blob/main/five/README.md#reproduce) · [Our first single turn](https://github.com/nickfast2025/algodig-robotics/blob/main/runs/one-mm-en.mp4)
 
 ## Project 001 · Fisher Words
 
